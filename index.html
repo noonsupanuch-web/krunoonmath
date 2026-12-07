@@ -1,0 +1,2921 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="doc-title">ครูนุ่นสอนคณิต - ห้องเรียนคณิตศาสตร์ออนไลน์</title>
+
+    <!-- Meta สำหรับการบันทึกลงหน้าจอหลัก (Add to Home Screen / PWA) ทั้ง iOS และ Android -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta id="meta-app-title" name="apple-mobile-web-app-title" content="ครูนุ่นสอนคณิต">
+    <meta id="meta-theme-color" name="theme-color" content="#ec4899">
+
+    <!-- ลิงก์ไอคอนเว็บและ Manifest (จะถูกอัปเดตอัตโนมัติเมื่อแอดมินอัปโหลดไอคอนใหม่) -->
+    <link id="link-favicon" rel="icon" type="image/png" href="">
+    <link id="link-shortcut-icon" rel="shortcut icon" type="image/png" href="">
+    <link id="link-apple-icon" rel="apple-touch-icon" sizes="180x180" href="">
+    <link id="link-manifest" rel="manifest" href="">
+
+    <!-- โหลด Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- โหลดฟอนต์ภาษาไทยน่ารักอ่านง่าย (Mali & Prompt) และ Font Awesome Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Charm:wght@400;700&family=Itim&family=K2D:wght@400;600;700&family=Kanit:wght@300;400;500;600;700&family=Mali:wght@400;500;600;700&family=Mitr:wght@300;400;500;600&family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@300;400;600;700&family=Sriracha&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- พื้นที่โหลดฟอนต์ที่แอดมินเพิ่มเอง (Google Fonts และไฟล์ฟอนต์ @font-face) -->
+    <div id="dynamic-google-fonts"></div>
+    <style id="custom-fonts-style"></style>
+
+    <style>
+        /* =========================================================
+           ตัวแปรธีมสีและฟอนต์ (ควบคุมโดยแอดมินครูนุ่นแบบอิสระ)
+           ========================================================= */
+        :root {
+            --theme-primary: #ec4899;
+            --theme-secondary: #f472b6;
+            --theme-dark: #831843;
+            --theme-bg: #fdf2f8;
+            --theme-card: #ffffff;
+            --theme-soft: #fce7f3;
+            --theme-border: #fbcfe8;
+            --theme-radius: 1.5rem;
+            --theme-btn-radius: 9999px;
+            --font-heading: 'Mali', 'Prompt', cursive;
+            --font-body: 'Prompt', sans-serif;
+            --font-scale: 1;
+        }
+
+        html {
+            font-size: calc(16px * var(--font-scale));
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--theme-bg);
+            color: #374151;
+            line-height: 1.7;
+            overflow-x: hidden;
+            transition: background-color 0.35s ease, color 0.35s ease;
+        }
+
+        h1, h2, h3, h4, .font-cute {
+            font-family: var(--font-heading);
+            line-height: 1.55;
+            letter-spacing: 0.015em;
+        }
+
+        /* ป้องกันสระ/วรรณยุกต์ภาษาไทยโดนตัดหรือซ้อนทับกัน */
+        .thai-safe {
+            line-height: 1.7;
+            word-break: break-word;
+            overflow-wrap: break-word;
+            padding-top: 3px;
+            padding-bottom: 3px;
+        }
+
+        /* ป้องกันข้อความหลายบรรทัดตัดวรรณยุกต์ด้านบน/ล่าง */
+        .thai-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            line-height: 1.7;
+            padding-top: 2px;
+            padding-bottom: 2px;
+        }
+
+        /* รูปแบบลวดลายพื้นหลัง (Background Patterns) */
+        body.bg-pattern-solid {
+            background-image: none;
+        }
+        body.bg-pattern-dots {
+            background-image: radial-gradient(color-mix(in srgb, var(--theme-primary) 18%, transparent) 1.6px, transparent 1.6px);
+            background-size: 22px 22px;
+        }
+        body.bg-pattern-grid {
+            background-image:
+                linear-gradient(to right, color-mix(in srgb, var(--theme-primary) 10%, transparent) 1px, transparent 1px),
+                linear-gradient(to bottom, color-mix(in srgb, var(--theme-primary) 10%, transparent) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+        body.bg-pattern-gradient {
+            background-image: linear-gradient(135deg, var(--theme-bg) 0%, var(--theme-soft) 50%, color-mix(in srgb, var(--theme-secondary) 22%, #ffffff) 100%);
+            background-attachment: fixed;
+        }
+
+        /* คลาสสีเชื่อมกับตัวแปรธีม */
+        .bg-theme-primary { background-color: var(--theme-primary); }
+        .bg-theme-gradient { background: linear-gradient(135deg, var(--theme-primary), var(--theme-secondary)); }
+        .bg-theme-soft { background-color: var(--theme-soft); }
+        .bg-theme-card { background-color: var(--theme-card); }
+        .text-theme-primary { color: var(--theme-primary); }
+        .text-theme-dark { color: var(--theme-dark); }
+        .border-theme-primary { border-color: var(--theme-primary); }
+        .border-theme-soft { border-color: var(--theme-border); }
+
+        .theme-card {
+            background-color: var(--theme-card);
+            border-radius: var(--theme-radius);
+            border: 2px solid var(--theme-border);
+            box-shadow: 0 10px 25px -8px color-mix(in srgb, var(--theme-primary) 18%, transparent);
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+        }
+        .theme-card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 30px -10px color-mix(in srgb, var(--theme-primary) 28%, transparent);
+        }
+
+        .theme-btn {
+            border-radius: var(--theme-btn-radius);
+            transition: all 0.2s ease;
+        }
+        .theme-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* สวิตช์เปิด-ปิดอัตโนมัติ (Toggle Switch) */
+        .toggle-switch {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+        }
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .toggle-slider {
+            width: 46px;
+            height: 26px;
+            background-color: #d1d5db;
+            border-radius: 9999px;
+            position: relative;
+            transition: background-color 0.25s ease;
+        }
+        .toggle-slider::after {
+            content: "";
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 20px;
+            height: 20px;
+            background-color: #ffffff;
+            border-radius: 9999px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.18);
+            transition: transform 0.25s ease;
+        }
+        .toggle-switch input:checked + .toggle-slider {
+            background-color: #10b981;
+        }
+        .toggle-switch input:checked + .toggle-slider::after {
+            transform: translateX(20px);
+        }
+
+        /* การสลับหน้า */
+        .page-view { display: none; animation: fadeSlideUp 0.28s ease; }
+        .page-view.active { display: block; }
+
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes floatCute {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+        .animate-float { animation: floatCute 3.2s ease-in-out infinite; }
+
+        /* ป้องกันการเลือกข้อความ/ลากรูปภาพสำหรับผู้ชม */
+        body.viewer-protected {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+        }
+        body.viewer-protected img {
+            -webkit-user-drag: none;
+            pointer-events: none;
+        }
+
+        /* ปรับแต่ง Scrollbar ให้น่ารักและไม่รก */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb {
+            background: color-mix(in srgb, var(--theme-primary) 40%, transparent);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--theme-primary);
+        }
+
+        /* ปรับแต่ง input[type=color] ให้สวยงาม */
+        input[type="color"].cute-color-input {
+            -webkit-appearance: none;
+            border: 2px solid #e5e7eb;
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            cursor: pointer;
+            padding: 2px;
+            background: #ffffff;
+        }
+        input[type="color"].cute-color-input::-webkit-color-swatch-wrapper { padding: 0; }
+        input[type="color"].cute-color-input::-webkit-color-swatch {
+            border: none;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-pattern-dots viewer-protected min-h-screen flex flex-col pb-20 lg:pb-0">
+
+    <!-- ================= ส่วนหัวแบบ Sticky รวมแถบแอดมินและเมนู (ป้องกันการทับซ้อนตอนเลื่อนหน้าจอ) ================= -->
+    <div class="sticky top-0 z-50 w-full">
+        <!-- แถบควบคุมแอดมิน (แสดงเฉพาะเมื่อครูนุ่นล็อกอิน) -->
+        <div id="admin-toolbar" class="hidden bg-gray-900 text-white text-xs sm:text-sm py-2.5 px-4 shadow-md">
+            <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="bg-yellow-400 text-gray-900 font-bold px-2.5 py-0.5 rounded-full">👑 โหมดแอดมิน</span>
+                    <span class="hidden sm:inline">สวัสดีค่ะ <strong>ครูนุ่น (krunoon)</strong></span>
+                    <span id="cloud-status-badge" class="bg-gray-700 text-gray-200 px-2.5 py-0.5 rounded-full text-[11px] font-bold">💾 โหมดทดสอบ</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                    <button onclick="initAppFromCloud(true)" class="bg-teal-500 hover:bg-teal-600 text-white px-3 py-1.5 rounded-full font-semibold transition" title="ดึงข้อมูลล่าสุดจาก Google Sheets">
+                        <i class="fa-solid fa-cloud-arrow-down mr-1"></i><span class="hidden md:inline">ซิงค์ข้อมูล</span>
+                    </button>
+                    <button onclick="openSiteSettingsModal()" class="bg-amber-400 hover:bg-amber-300 text-gray-900 px-3 py-1.5 rounded-full font-bold transition shadow-sm">
+                        <i class="fa-solid fa-palette mr-1"></i>ตั้งค่าสีธีม ฟอนต์ & ไอคอน
+                    </button>
+                    <button id="btn-toggle-preview" onclick="togglePreviewAsViewer()" class="bg-indigo-500 hover:bg-indigo-600 text-white px-3 py-1.5 rounded-full font-semibold transition">
+                        <i class="fa-solid fa-eye mr-1"></i>ดูมุมมองผู้ชม
+                    </button>
+                    <button onclick="logoutAdmin()" class="bg-rose-500 hover:bg-rose-600 text-white px-3 py-1.5 rounded-full font-semibold transition">
+                        <i class="fa-solid fa-right-from-bracket mr-1"></i>ออก
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- แถบเมนูด้านบน (Navbar) -->
+        <header class="bg-white/95 backdrop-blur-md border-b-2 border-theme-soft shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+                <!-- โลโก้ / ไอคอนเว็บที่แอดมินตั้งค่า -->
+                <div onclick="navigate('view-home')" class="flex items-center gap-3 cursor-pointer group min-w-0">
+                    <div id="nav-site-icon-box" class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-theme-gradient flex items-center justify-center text-white text-2xl shadow-md overflow-hidden shrink-0 border-2 border-white group-hover:scale-105 transition">
+                        👩‍🏫
+                    </div>
+                    <div class="min-w-0 py-0.5">
+                        <h1 id="nav-site-title" class="text-base sm:text-xl font-bold text-theme-dark truncate leading-normal">ครูนุ่นสอนคณิต</h1>
+                        <p id="nav-site-subtitle" class="text-[11px] sm:text-xs text-gray-500 truncate leading-normal">เตรียมอนุบาล – ม.6 เรียนสนุก เข้าใจง่าย</p>
+                    </div>
+                </div>
+
+                <!-- เมนูสำหรับหน้าจอคอมพิวเตอร์ (Desktop Navigation) -->
+                <nav class="hidden lg:flex items-center gap-2 bg-theme-soft/70 p-1.5 rounded-full border border-theme-soft shrink-0">
+                    <button onclick="navigate('view-home')" data-nav="view-home" class="nav-pill px-4 py-2 rounded-full text-sm font-semibold text-theme-dark hover:bg-white/80 transition">
+                        <i class="fa-solid fa-house mr-1.5"></i>หน้าแรก
+                    </button>
+                    <button onclick="navigate('view-levels')" data-nav="view-levels" class="nav-pill px-4 py-2 rounded-full text-sm font-semibold text-theme-dark hover:bg-white/80 transition">
+                        <i class="fa-solid fa-graduation-cap mr-1.5"></i>เลือกระดับชั้น
+                    </button>
+                    <button onclick="navigate('view-vault')" data-nav="view-vault" class="nav-pill px-4 py-2 rounded-full text-sm font-semibold text-theme-dark hover:bg-white/80 transition">
+                        <i class="fa-solid fa-folder-open mr-1.5"></i>คลังสื่อ & ข้อสอบ
+                    </button>
+                </nav>
+
+                <!-- ปุ่มด้านขวา: ติดตั้งลงหน้าจอ + เข้าสู่ระบบแอดมิน -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <button onclick="openInstallAppModal()" class="theme-btn bg-theme-soft hover:opacity-90 text-theme-dark px-3 py-2 text-xs sm:text-sm font-bold flex items-center gap-1.5 border border-theme-soft" title="บันทึกลงหน้าจอมือถือหรือคอมพิวเตอร์">
+                        <i class="fa-solid fa-mobile-screen-button text-theme-primary"></i>
+                        <span class="hidden sm:inline">เพิ่มลงหน้าจอ</span>
+                    </button>
+                    <button id="btn-admin-login" onclick="openLoginModal()" class="theme-btn bg-theme-gradient text-white px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-bold shadow-md hover:opacity-95 flex items-center gap-1.5">
+                        <i class="fa-solid fa-lock"></i>
+                        <span>ครูนุ่น</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+    </div>
+
+    <!-- ================= พื้นที่เนื้อหาหลัก (Main Content) ================= -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- =======================================================
+             หน้า 1: หน้าแรก (Home)
+             ======================================================= -->
+        <section id="view-home" class="page-view active space-y-8">
+            <!-- Hero Banner น่ารักสดใส -->
+            <div class="theme-card overflow-hidden relative p-6 sm:p-10 bg-theme-gradient text-white border-4 border-white">
+                <div class="absolute -top-10 -right-10 w-44 h-44 bg-white/15 rounded-full blur-xl"></div>
+                <div class="absolute -bottom-10 -left-10 w-44 h-44 bg-white/15 rounded-full blur-xl"></div>
+
+                <div class="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                    <div class="md:col-span-8 space-y-4 text-center md:text-left">
+                        <span class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold">
+                            ✨ ห้องเรียนคณิตศาสตร์ออนไลน์ครบวงจร
+                        </span>
+                        <h2 id="hero-title" class="text-2xl sm:text-4xl lg:text-5xl font-bold leading-snug drop-shadow-sm py-1">
+                            ยินดีต้อนรับสู่<br>ครูนุ่นสอนคณิต 💖
+                        </h2>
+                        <p id="hero-desc" class="text-white/95 text-sm sm:text-base max-w-2xl leading-relaxed">
+                            รวมแผนการสอน ใบความรู้ แบบฝึกหัด ข้อสอบ และเกมคณิตศาสตร์แสนสนุก ตั้งแต่เตรียมอนุบาลจนถึงมัธยมศึกษาปีที่ 6 แยกเทอม 1 และเทอม 2 เปิดดูออนไลน์ได้ทันทีทั้งบนมือถือและคอมพิวเตอร์
+                        </p>
+                        <div class="flex flex-wrap justify-center md:justify-start gap-3 pt-2">
+                            <button onclick="navigate('view-levels')" class="theme-btn bg-white text-theme-dark font-bold px-6 py-3 shadow-lg hover:scale-105 transition flex items-center gap-2">
+                                <i class="fa-solid fa-rocket text-theme-primary"></i> เริ่มเรียนตามระดับชั้น
+                            </button>
+                            <button onclick="navigate('view-vault')" class="theme-btn bg-white/20 hover:bg-white/30 backdrop-blur-sm text-white border border-white/40 font-bold px-6 py-3 transition flex items-center gap-2">
+                                <i class="fa-solid fa-magnifying-glass"></i> ค้นหาข้อสอบ / แบบฝึกหัด
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ตัวการ์ตูน / ไอคอนประจำเว็บ -->
+                    <div class="md:col-span-4 flex flex-col items-center justify-center py-4">
+                        <div class="animate-float relative p-3">
+                            <div id="hero-mascot-box" class="w-36 h-36 sm:w-44 sm:h-44 rounded-[2.2rem] bg-white/95 shadow-2xl border-4 border-white flex items-center justify-center overflow-hidden text-7xl sm:text-8xl">
+                                👩‍🏫
+                            </div>
+                            <span class="absolute top-0 right-0 bg-yellow-300 text-gray-900 font-bold text-xs px-3 py-1 rounded-full shadow-md">
+                                1 + 1 = 2 ✨
+                            </span>
+                            <span class="absolute bottom-0 left-0 bg-white text-theme-dark font-bold text-xs px-3 py-1 rounded-full shadow-md">
+                                📐 สนุกกับคณิต!
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- การ์ดสถิติ & จุดเด่น 4 หมวด -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div onclick="navigate('view-levels')" class="theme-card theme-card-hover p-5 cursor-pointer text-center space-y-2">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-theme-soft flex items-center justify-center text-3xl">🧸</div>
+                    <h3 class="font-bold text-theme-dark text-base sm:text-lg">เตรียมอนุบาล – อ.3</h3>
+                    <p class="text-xs text-gray-500">นับเลข รูปทรง สีสัน ผ่านภาพน่ารัก</p>
+                </div>
+                <div onclick="navigate('view-levels')" class="theme-card theme-card-hover p-5 cursor-pointer text-center space-y-2">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-theme-soft flex items-center justify-center text-3xl">🎒</div>
+                    <h3 class="font-bold text-theme-dark text-base sm:text-lg">ประถมศึกษา ป.1 – ป.6</h3>
+                    <p class="text-xs text-gray-500">ปูพื้นฐานแน่น พร้อมแบบฝึกหัดและเกม</p>
+                </div>
+                <div onclick="navigate('view-levels')" class="theme-card theme-card-hover p-5 cursor-pointer text-center space-y-2">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-theme-soft flex items-center justify-center text-3xl">📐</div>
+                    <h3 class="font-bold text-theme-dark text-base sm:text-lg">มัธยมต้น ม.1 – ม.3</h3>
+                    <p class="text-xs text-gray-500">สมการ เรขาคณิต พหุนาม ครบทุกบท</p>
+                </div>
+                <div onclick="navigate('view-levels')" class="theme-card theme-card-hover p-5 cursor-pointer text-center space-y-2">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-theme-soft flex items-center justify-center text-3xl">🎓</div>
+                    <h3 class="font-bold text-theme-dark text-base sm:text-lg">มัธยมปลาย ม.4 – ม.6</h3>
+                    <p class="text-xs text-gray-500">ฟังก์ชัน แคลคูลัส ตะลุยโจทย์ข้อสอบ</p>
+                </div>
+            </div>
+
+            <!-- แถบแจ้งเตือนระบบป้องกันลิขสิทธิ์สำหรับผู้ชม -->
+            <div class="theme-card p-5 flex flex-col sm:flex-row items-center justify-between gap-4 bg-theme-soft/60">
+                <div class="flex items-center gap-3 text-center sm:text-left">
+                    <div class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center text-2xl shadow-sm shrink-0">🛡️</div>
+                    <div>
+                        <h3 class="font-bold text-theme-dark text-base">สื่อการสอนลิขสิทธิ์ห้องเรียนครูนุ่น</h3>
+                        <p class="text-xs sm:text-sm text-gray-600">นักเรียนและผู้ปกครองสามารถเปิดอ่านใบความรู้ แบบฝึกหัด ข้อสอบ และเล่นเกมได้ออนไลน์ทันที (สงวนสิทธิ์ไม่เปิดให้ดาวน์โหลดไฟล์)</p>
+                    </div>
+                </div>
+                <button onclick="openInstallAppModal()" class="theme-btn bg-white text-theme-dark border-2 border-theme-soft px-4 py-2.5 text-xs sm:text-sm font-bold shadow-sm hover:bg-theme-soft transition shrink-0">
+                    <i class="fa-solid fa-download mr-1.5 text-theme-primary"></i>วิธีเพิ่มเว็บไว้บนหน้าจอมือถือ
+                </button>
+            </div>
+        </section>
+
+        <!-- =======================================================
+             หน้า 2: เลือกระดับชั้น (เตรียมอนุบาล - ม.6)
+             ======================================================= -->
+        <section id="view-levels" class="page-view space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-theme-dark">🎓 เลือกระดับชั้นเรียน</h2>
+                    <p class="text-sm text-gray-500">เลือกชั้นเรียนเพื่อดูบทเรียนแยกเทอม 1 และเทอม 2</p>
+                </div>
+                <button id="btn-add-level" onclick="openAddLevelModal()" class="hidden theme-btn bg-theme-gradient text-white px-5 py-2.5 text-sm font-bold shadow-md hover:opacity-95 flex items-center gap-2">
+                    <i class="fa-solid fa-plus-circle"></i> เพิ่มระดับชั้นใหม่
+                </button>
+            </div>
+
+            <!-- ตัวกรองกลุ่มระดับชั้น -->
+            <div class="flex gap-2 overflow-x-auto pb-2" id="level-group-filters">
+                <button onclick="filterLevelGroup('all')" data-group="all" class="group-filter-btn theme-btn px-4 py-2 text-sm font-bold bg-theme-primary text-white shrink-0">ทั้งหมด</button>
+                <button onclick="filterLevelGroup('อนุบาล')" data-group="อนุบาล" class="group-filter-btn theme-btn px-4 py-2 text-sm font-bold bg-white text-theme-dark border border-theme-soft shrink-0">🧸 เตรียมอนุบาล – อ.3</button>
+                <button onclick="filterLevelGroup('ประถมศึกษา')" data-group="ประถมศึกษา" class="group-filter-btn theme-btn px-4 py-2 text-sm font-bold bg-white text-theme-dark border border-theme-soft shrink-0">🎒 ประถม ป.1 – ป.6</button>
+                <button onclick="filterLevelGroup('มัธยมต้น')" data-group="มัธยมต้น" class="group-filter-btn theme-btn px-4 py-2 text-sm font-bold bg-white text-theme-dark border border-theme-soft shrink-0">📐 ม.ต้น ม.1 – ม.3</button>
+                <button onclick="filterLevelGroup('มัธยมปลาย')" data-group="มัธยมปลาย" class="group-filter-btn theme-btn px-4 py-2 text-sm font-bold bg-white text-theme-dark border border-theme-soft shrink-0">🎓 ม.ปลาย ม.4 – ม.6</button>
+            </div>
+
+            <!-- รายการการ์ดระดับชั้น -->
+            <div id="levels-container" class="space-y-8"></div>
+        </section>
+
+        <!-- =======================================================
+             หน้า 3: หน้าระดับชั้น (แยกเทอม 1 / เทอม 2 และหัวข้อบทเรียน)
+             ======================================================= -->
+        <section id="view-grade" class="page-view space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <button onclick="navigate('view-levels')" class="theme-btn bg-white border border-theme-soft text-theme-dark px-4 py-2 text-sm font-bold shadow-sm hover:bg-theme-soft transition flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-left"></i> กลับไปเลือกระดับชั้น
+                </button>
+                <div id="grade-admin-actions" class="hidden flex flex-wrap items-center gap-2">
+                    <button onclick="openEditLevelImageModal()" class="theme-btn bg-white border border-theme-soft text-theme-dark px-4 py-2 text-sm font-bold shadow-sm hover:bg-theme-soft transition">
+                        <i class="fa-solid fa-image mr-1 text-theme-primary"></i> เปลี่ยนรูปปกระดับชั้น
+                    </button>
+                    <button onclick="openChapterModal()" class="theme-btn bg-theme-gradient text-white px-4 py-2 text-sm font-bold shadow-md hover:opacity-95">
+                        <i class="fa-solid fa-plus mr-1"></i> เพิ่มหัวข้อบทเรียน
+                    </button>
+                </div>
+            </div>
+
+            <!-- รูปภาพหน้าปกของระดับชั้น -->
+            <div id="grade-cover-banner" class="hidden rounded-[2rem] overflow-hidden shadow-lg border-4 border-white relative min-h-[11rem] md:min-h-[14rem] bg-white">
+                <img id="grade-cover-img" src="" referrerpolicy="no-referrer" alt="รูปปกระดับชั้น" class="absolute inset-0 w-full h-full object-cover">
+                <div class="relative z-10 min-h-[11rem] md:min-h-[14rem] bg-gradient-to-t from-black/75 via-black/30 to-transparent flex items-end p-5 sm:p-6">
+                    <div class="text-white space-y-1.5 max-w-2xl">
+                        <span id="grade-banner-badge" class="inline-block bg-white/25 backdrop-blur-sm text-xs font-bold px-3 py-1 rounded-full"></span>
+                        <h2 id="grade-banner-title" class="text-2xl sm:text-3xl font-bold leading-snug thai-safe drop-shadow-sm"></h2>
+                    </div>
+                </div>
+            </div>
+
+            <!-- หัวข้อระดับชั้น (กรณีไม่มีรูปปก) -->
+            <div id="grade-header-plain" class="theme-card p-6 flex items-center gap-4">
+                <div id="grade-emoji" class="w-16 h-16 rounded-2xl bg-theme-soft flex items-center justify-center text-4xl shrink-0">📚</div>
+                <div class="min-w-0">
+                    <span id="grade-group-label" class="text-xs font-bold text-theme-primary"></span>
+                    <h2 id="grade-title" class="text-2xl sm:text-3xl font-bold text-theme-dark thai-safe"></h2>
+                </div>
+            </div>
+
+            <!-- แท็บเลือกเทอม 1 / เทอม 2 และช่องค้นหาบทเรียน (รองรับบทเรียนจำนวนมาก) -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                <div class="flex items-center gap-3 bg-white p-2 rounded-full border-2 border-theme-soft max-w-md w-full shadow-sm">
+                    <button id="tab-term-1" onclick="selectTerm('1')" class="flex-1 py-2.5 rounded-full text-sm font-bold transition">
+                        🌸 ภาคเรียนที่ 1 (เทอม 1)
+                    </button>
+                    <button id="tab-term-2" onclick="selectTerm('2')" class="flex-1 py-2.5 rounded-full text-sm font-bold transition">
+                        🌻 ภาคเรียนที่ 2 (เทอม 2)
+                    </button>
+                </div>
+                <div class="relative w-full md:w-72">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
+                    <input id="grade-chapter-search" oninput="renderGradePage()" type="text" placeholder="ค้นหาชื่อบทเรียนในชั้นนี้..." class="w-full pl-9 pr-4 py-2.5 rounded-full border-2 border-theme-soft bg-white text-sm focus:outline-none focus:border-theme-primary">
+                </div>
+            </div>
+
+            <!-- รายการบทเรียนในเทอมที่เลือก -->
+            <div id="chapters-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </section>
+
+        <!-- =======================================================
+             หน้า 4: หน้าบทเรียน (แยกไฟล์ 5 หมวดหมู่ + สวิตช์เปิดปิด)
+             ======================================================= -->
+        <section id="view-chapter" class="page-view space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <button onclick="openGrade(currentLevelId)" class="theme-btn bg-white border border-theme-soft text-theme-dark px-4 py-2 text-sm font-bold shadow-sm hover:bg-theme-soft transition flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-left"></i> กลับไปรายการบทเรียน
+                </button>
+                <div id="chapter-admin-actions" class="hidden flex flex-wrap items-center gap-2">
+                    <button onclick="openChapterModal(currentChapterId)" class="theme-btn bg-white border border-theme-soft text-theme-dark px-4 py-2 text-sm font-bold shadow-sm hover:bg-theme-soft transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-image text-theme-primary"></i> แก้ไข / เปลี่ยนรูปปกบทนี้
+                    </button>
+                    <button onclick="openAddFileModal()" class="theme-btn bg-theme-gradient text-white px-5 py-2.5 text-sm font-bold shadow-md hover:opacity-95 flex items-center gap-2">
+                        <i class="fa-solid fa-cloud-arrow-up"></i> เพิ่มสื่อ / ลิงค์เกม
+                    </button>
+                </div>
+            </div>
+
+            <!-- การ์ดหัวบทเรียน -->
+            <div class="theme-card p-5 sm:p-6 flex flex-col sm:flex-row items-center gap-5">
+                <div id="chapter-cover-box" class="w-full sm:w-48 h-40 rounded-2xl bg-theme-soft overflow-hidden flex items-center justify-center shrink-0 border-2 border-theme-soft">
+                    <span class="text-6xl">📚</span>
+                </div>
+                <div class="flex-1 min-w-0 text-center sm:text-left space-y-2">
+                    <div class="flex flex-wrap justify-center sm:justify-start items-center gap-2">
+                        <span id="chapter-grade-badge" class="bg-theme-soft text-theme-dark text-xs font-bold px-3 py-1 rounded-full"></span>
+                        <span id="chapter-term-badge" class="bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full"></span>
+                    </div>
+                    <h2 id="chapter-title" class="text-xl sm:text-3xl font-bold text-theme-dark thai-safe"></h2>
+                    <p id="chapter-desc" class="text-sm text-gray-500 thai-safe"></p>
+                </div>
+            </div>
+
+            <!-- แผงปุ่มเพิ่มไฟล์ PDF & ลิงค์เกมด่วน แยก 5 หมวดชัดเจน (เฉพาะแอดมินครูนุ่น) -->
+            <div id="chapter-admin-quick-add" class="hidden theme-card p-4 sm:p-5 bg-theme-soft/50 border-dashed border-2 border-theme-primary/40 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="text-sm sm:text-base font-bold text-theme-dark flex items-center gap-2">
+                        <span>👑</span> ปุ่มเพิ่มไฟล์ PDF และลิงค์เกมประจำบทนี้ (เฉพาะครูนุ่น)
+                    </h3>
+                    <span class="text-[11px] text-gray-500">เลือกหมวดหมู่ที่ต้องการเพิ่มได้เลยค่ะ</span>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
+                    <button onclick="openAddFileModal('plan')" class="theme-btn bg-blue-50 hover:bg-blue-100 text-blue-800 border-2 border-blue-200 px-3 py-3 text-xs sm:text-sm font-bold flex flex-col items-center justify-center gap-1 shadow-xs transition">
+                        <span class="text-xl">📋</span>
+                        <span>+ PDF แผนการสอน</span>
+                    </button>
+                    <button onclick="openAddFileModal('knowledge')" class="theme-btn bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-2 border-emerald-200 px-3 py-3 text-xs sm:text-sm font-bold flex flex-col items-center justify-center gap-1 shadow-xs transition">
+                        <span class="text-xl">📖</span>
+                        <span>+ PDF ใบความรู้</span>
+                    </button>
+                    <button onclick="openAddFileModal('worksheet')" class="theme-btn bg-amber-50 hover:bg-amber-100 text-amber-800 border-2 border-amber-200 px-3 py-3 text-xs sm:text-sm font-bold flex flex-col items-center justify-center gap-1 shadow-xs transition">
+                        <span class="text-xl">✏️</span>
+                        <span>+ PDF แบบฝึกหัด</span>
+                    </button>
+                    <button onclick="openAddFileModal('exam')" class="theme-btn bg-rose-50 hover:bg-rose-100 text-rose-800 border-2 border-rose-200 px-3 py-3 text-xs sm:text-sm font-bold flex flex-col items-center justify-center gap-1 shadow-xs transition">
+                        <span class="text-xl">📝</span>
+                        <span>+ PDF ข้อสอบ</span>
+                    </button>
+                    <button onclick="openAddFileModal('game')" class="col-span-2 sm:col-span-1 theme-btn bg-purple-50 hover:bg-purple-100 text-purple-800 border-2 border-purple-200 px-3 py-3 text-xs sm:text-sm font-bold flex flex-col items-center justify-center gap-1 shadow-xs transition">
+                        <span class="text-xl">🎮</span>
+                        <span>+ เชื่อมลิงค์เกม</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- แท็บหมวดหมู่ไฟล์ 5 ประเภท -->
+            <div class="flex gap-2 overflow-x-auto pb-2" id="file-type-tabs">
+                <button onclick="filterFileType('all')" data-ftype="all" class="ftype-btn theme-btn px-4 py-2 text-sm font-bold bg-theme-primary text-white shrink-0">ทั้งหมด</button>
+                <button onclick="filterFileType('plan')" data-ftype="plan" class="ftype-btn theme-btn px-4 py-2 text-sm font-bold bg-white text-theme-dark border border-theme-soft shrink-0">📋 แผนการสอน</button>
+                <button onclick="filterFileType('knowledge')" data-ftype="knowledge" class="ftype-btn theme-btn px-4 py-2 text-sm font-bold bg-white text-theme-dark border border-theme-soft shrink-0">📖 ใบความรู้</button>
+                <button onclick="filterFileType('worksheet')" data-ftype="worksheet" class="ftype-btn theme-btn px-4 py-2 text-sm font-bold bg-white text-theme-dark border border-theme-soft shrink-0">✏️ แบบฝึกหัด</button>
+                <button onclick="filterFileType('exam')" data-ftype="exam" class="ftype-btn theme-btn px-4 py-2 text-sm font-bold bg-white text-theme-dark border border-theme-soft shrink-0">📝 ข้อสอบ</button>
+                <button onclick="filterFileType('game')" data-ftype="game" class="ftype-btn theme-btn px-4 py-2 text-sm font-bold bg-white text-theme-dark border border-theme-soft shrink-0">🎮 ลิงค์เกม</button>
+            </div>
+
+            <!-- รายการไฟล์ในบทเรียน -->
+            <div id="chapter-files-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- =======================================================
+             หน้า 5: คลังสื่อและข้อสอบรวม (Vault - รองรับข้อมูลจำนวนมากพร้อมระบบแบ่งหน้า)
+             ======================================================= -->
+        <section id="view-vault" class="page-view space-y-6">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-theme-dark">📂 คลังสื่อการสอน & ข้อสอบทั้งหมด</h2>
+                    <p id="vault-count-label" class="text-sm text-gray-500">ค้นหาแผนการสอน ใบความรู้ แบบฝึกหัด ข้อสอบ และเกมคณิตศาสตร์จากทุกชั้นเรียน</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <div class="relative flex-1 min-w-[200px] sm:w-64">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                        <input id="vault-search" oninput="resetVaultPaginationAndRender()" type="text" placeholder="ค้นหาชื่อเรื่องหรือบทเรียน..." class="w-full pl-10 pr-4 py-2.5 rounded-full border-2 border-theme-soft bg-white text-sm focus:outline-none focus:border-theme-primary">
+                    </div>
+                    <select id="vault-level-filter" onchange="resetVaultPaginationAndRender()" class="px-4 py-2.5 rounded-full border-2 border-theme-soft bg-white text-sm font-semibold text-theme-dark focus:outline-none">
+                        <option value="all">ทุกระดับชั้น</option>
+                    </select>
+                    <select id="vault-type-filter" onchange="resetVaultPaginationAndRender()" class="px-4 py-2.5 rounded-full border-2 border-theme-soft bg-white text-sm font-semibold text-theme-dark focus:outline-none">
+                        <option value="all">ทุกประเภท</option>
+                        <option value="plan">📋 แผนการสอน</option>
+                        <option value="knowledge">📖 ใบความรู้</option>
+                        <option value="worksheet">✏️ แบบฝึกหัด</option>
+                        <option value="exam">📝 ข้อสอบ</option>
+                        <option value="game">🎮 ลิงค์เกม</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="vault-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+            <!-- ปุ่มโหลดข้อมูลเพิ่มเติม (Pagination สำหรับข้อมูลจำนวนมาก) -->
+            <div id="vault-load-more-wrap" class="hidden text-center pt-2">
+                <button onclick="loadMoreVaultItems()" class="theme-btn bg-white border-2 border-theme-primary text-theme-primary hover:bg-theme-primary hover:text-white font-bold px-7 py-2.5 text-sm shadow-sm transition">
+                    <i class="fa-solid fa-angles-down mr-1.5"></i>แสดงรายการเพิ่มเติม (<span id="vault-remaining-count">0</span> รายการ)
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= แถบเมนูด้านล่างสำหรับมือถือ (Mobile Bottom Nav) ================= -->
+    <nav class="lg:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t-2 border-theme-soft z-50 px-2 py-1.5 shadow-[0_-4px_15px_rgba(0,0,0,0.06)]">
+        <div class="grid grid-cols-4 gap-1 max-w-md mx-auto">
+            <button onclick="navigate('view-home')" data-mnav="view-home" class="mnav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-theme-dark">
+                <i class="fa-solid fa-house text-lg"></i>
+                <span class="text-[11px] font-bold mt-0.5">หน้าแรก</span>
+            </button>
+            <button onclick="navigate('view-levels')" data-mnav="view-levels" class="mnav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-gray-500">
+                <i class="fa-solid fa-graduation-cap text-lg"></i>
+                <span class="text-[11px] font-bold mt-0.5">ระดับชั้น</span>
+            </button>
+            <button onclick="navigate('view-vault')" data-mnav="view-vault" class="mnav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-gray-500">
+                <i class="fa-solid fa-folder-open text-lg"></i>
+                <span class="text-[11px] font-bold mt-0.5">คลังสื่อ</span>
+            </button>
+            <button onclick="openInstallAppModal()" class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-gray-500">
+                <i class="fa-solid fa-mobile-screen-button text-lg text-theme-primary"></i>
+                <span class="text-[11px] font-bold mt-0.5">ลงหน้าจอ</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- =========================================================================
+         MODALS ทั้งหมดของระบบ
+         ========================================================================= -->
+
+    <!-- 1. Modal เข้าสู่ระบบแอดมินครูนุ่น -->
+    <div id="modal-login" class="hidden fixed inset-0 bg-black/50 backdrop-blur-xs z-[100] flex items-center justify-center p-4">
+        <div class="bg-white rounded-[2rem] max-w-md w-full p-6 sm:p-8 shadow-2xl border-4 border-theme-soft relative">
+            <button onclick="closeModal('modal-login')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-600">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="text-center mb-6">
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-theme-gradient text-white text-3xl flex items-center justify-center shadow-md mb-3">👑</div>
+                <h3 class="text-2xl font-bold text-theme-dark">เข้าสู่ระบบแอดมินครูนุ่น</h3>
+                <p class="text-xs text-gray-500 mt-1">สำหรับจัดการระดับชั้น บทเรียน ไฟล์ สีธีม และไอคอนเว็บ</p>
+            </div>
+            <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-1">ชื่อผู้ใช้ (Username)</label>
+                    <input id="login-user" type="text" required placeholder="กรอกชื่อผู้ใช้แอดมิน" class="w-full px-4 py-3 rounded-2xl border-2 border-gray-200 focus:border-theme-primary focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-1">รหัสผ่าน (Password)</label>
+                    <input id="login-pass" type="password" required placeholder="กรอกรหัสผ่าน" class="w-full px-4 py-3 rounded-2xl border-2 border-gray-200 focus:border-theme-primary focus:outline-none">
+                </div>
+                <p id="login-error" class="hidden text-xs font-bold text-rose-600 bg-rose-50 p-3 rounded-xl"></p>
+                <button type="submit" class="w-full theme-btn bg-theme-gradient text-white font-bold py-3.5 shadow-lg hover:opacity-95">
+                    เข้าสู่ระบบแอดมิน
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. Modal ตั้งค่าสีธีม (หลากหลายมาก) & อัปโหลดไอคอนเว็บ (เฉพาะแอดมิน) -->
+    <div id="modal-site-settings" class="hidden fixed inset-0 bg-black/55 backdrop-blur-xs z-[105] flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div class="bg-white rounded-[2rem] max-w-3xl w-full max-h-[92vh] flex flex-col shadow-2xl border-4 border-theme-soft overflow-hidden my-auto">
+            <!-- Header -->
+            <div class="px-6 py-4 bg-theme-gradient text-white flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-2.5">
+                    <span class="text-2xl">🎨</span>
+                    <div>
+                        <h3 class="text-lg sm:text-xl font-bold leading-tight">ตั้งค่าสีธีม & ไอคอนหน้าจอมือถือ (เฉพาะครูนุ่น)</h3>
+                        <p class="text-[11px] sm:text-xs text-white/90">ปรับสีได้อิสระทุกจุดและอัปโหลดรูปไอคอนเพื่อให้โชว์เมื่อบันทึกลงหน้าจอ</p>
+                    </div>
+                </div>
+                <button onclick="cancelSiteSettings()" class="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-white">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Body -->
+            <div class="p-5 sm:p-6 overflow-y-auto space-y-6 flex-1">
+
+                <!-- ส่วนที่ 1: ข้อมูลเว็บ & อัปโหลดไอคอนสำหรับหน้าจอมือถือ/คอม -->
+                <div class="bg-gray-50 rounded-3xl p-4 sm:p-5 border-2 border-gray-100 space-y-4">
+                    <h4 class="font-bold text-theme-dark text-base flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-full bg-theme-soft text-theme-primary flex items-center justify-center text-sm">1</span>
+                        ไอคอนเว็บ & ชื่อแอป (แสดงเมื่อบันทึกลงหน้าจอมือถือ/แท็บเบราว์เซอร์)
+                    </h4>
+
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+                        <!-- พรีวิวหน้าจอมือถือจำลอง -->
+                        <div class="md:col-span-5 flex flex-col items-center">
+                            <div class="bg-gradient-to-br from-slate-800 to-slate-900 rounded-[2rem] p-5 w-48 text-center shadow-lg border-4 border-slate-700">
+                                <p class="text-[10px] text-slate-300 mb-3">ตัวอย่างบนหน้าจอมือถือ</p>
+                                <div id="settings-icon-preview" class="w-20 h-20 mx-auto rounded-[1.35rem] bg-theme-gradient shadow-md border-2 border-white/80 flex items-center justify-center text-4xl overflow-hidden">
+                                    👩‍🏫
+                                </div>
+                                <p id="settings-name-preview" class="text-white text-xs font-semibold mt-2 truncate">ครูนุ่นสอนคณิต</p>
+                            </div>
+                        </div>
+
+                        <!-- ฟอร์มอัปโหลดไอคอน & ตั้งชื่อ -->
+                        <div class="md:col-span-7 space-y-3">
+                            <div>
+                                <label class="block text-xs font-bold text-gray-600 mb-1">ชื่อเว็บ / ชื่อแอปบนหน้าจอ</label>
+                                <input id="set-site-name" oninput="livePreviewSettings()" type="text" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-gray-200 text-sm focus:border-theme-primary focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-600 mb-1">คำอธิบายสั้นใต้ชื่อเว็บ</label>
+                                <input id="set-site-subtitle" oninput="livePreviewSettings()" type="text" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-gray-200 text-sm focus:border-theme-primary focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-600 mb-1">อัปโหลดรูปไอคอนเว็บ (รองรับ PNG, JPG, WebP — ปรับจัตุรัสอัตโนมัติ)</label>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <label class="cursor-pointer theme-btn bg-theme-primary text-white px-4 py-2 text-xs font-bold shadow-sm hover:opacity-90 flex items-center gap-1.5">
+                                        <i class="fa-solid fa-upload"></i> เลือกรูปไอคอน
+                                        <input id="set-site-icon-file" type="file" accept="image/*" onchange="handleSiteIconUpload(event)" class="hidden">
+                                    </label>
+                                    <button type="button" onclick="clearSiteIcon()" class="theme-btn bg-white border border-gray-300 text-gray-600 px-3 py-2 text-xs font-semibold hover:bg-gray-100">
+                                        ใช้ตัวการ์ตูนแทน
+                                    </button>
+                                </div>
+                            </div>
+                            <!-- เลือกตัวการ์ตูนสำรอง -->
+                            <div class="flex items-center gap-1.5 flex-wrap pt-1">
+                                <span class="text-[11px] text-gray-500 mr-1">หรือเลือกการ์ตูน:</span>
+                                <button type="button" onclick="selectMascotEmoji('👩‍🏫')" class="w-8 h-8 rounded-xl bg-white border hover:scale-110 transition">👩‍🏫</button>
+                                <button type="button" onclick="selectMascotEmoji('🧮')" class="w-8 h-8 rounded-xl bg-white border hover:scale-110 transition">🧮</button>
+                                <button type="button" onclick="selectMascotEmoji('🐰')" class="w-8 h-8 rounded-xl bg-white border hover:scale-110 transition">🐰</button>
+                                <button type="button" onclick="selectMascotEmoji('🐻')" class="w-8 h-8 rounded-xl bg-white border hover:scale-110 transition">🐻</button>
+                                <button type="button" onclick="selectMascotEmoji('🦄')" class="w-8 h-8 rounded-xl bg-white border hover:scale-110 transition">🦄</button>
+                                <button type="button" onclick="selectMascotEmoji('🐱')" class="w-8 h-8 rounded-xl bg-white border hover:scale-110 transition">🐱</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ส่วนที่ 2: ชุดสีธีมสำเร็จรูป 12 สไตล์น่ารักๆ -->
+                <div class="bg-gray-50 rounded-3xl p-4 sm:p-5 border-2 border-gray-100 space-y-3">
+                    <h4 class="font-bold text-theme-dark text-base flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-full bg-theme-soft text-theme-primary flex items-center justify-center text-sm">2</span>
+                        เลือกชุดสีธีมสำเร็จรูป (12 โทนสีน่ารัก)
+                    </h4>
+                    <div id="theme-presets-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5"></div>
+                </div>
+
+                <!-- ส่วนที่ 3: ปรับแต่งสีเองแบบละเอียดทุกจุด (Custom Color Pickers) -->
+                <div class="bg-gray-50 rounded-3xl p-4 sm:p-5 border-2 border-gray-100 space-y-4">
+                    <h4 class="font-bold text-theme-dark text-base flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-full bg-theme-soft text-theme-primary flex items-center justify-center text-sm">3</span>
+                        ปรับผสมสีเองได้อิสระทุกจุด (Custom Palette)
+                    </h4>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                        <label class="bg-white p-3 rounded-2xl border border-gray-200 flex items-center gap-3 cursor-pointer">
+                            <input id="col-primary" type="color" oninput="livePreviewSettings()" class="cute-color-input shrink-0">
+                            <div class="min-w-0">
+                                <p class="text-xs font-bold text-gray-700">สีหลัก (Primary)</p>
+                                <p id="hex-primary" class="text-[11px] text-gray-400 font-mono">#ec4899</p>
+                            </div>
+                        </label>
+                        <label class="bg-white p-3 rounded-2xl border border-gray-200 flex items-center gap-3 cursor-pointer">
+                            <input id="col-secondary" type="color" oninput="livePreviewSettings()" class="cute-color-input shrink-0">
+                            <div class="min-w-0">
+                                <p class="text-xs font-bold text-gray-700">สีไล่เฉด (Accent)</p>
+                                <p id="hex-secondary" class="text-[11px] text-gray-400 font-mono">#f472b6</p>
+                            </div>
+                        </label>
+                        <label class="bg-white p-3 rounded-2xl border border-gray-200 flex items-center gap-3 cursor-pointer">
+                            <input id="col-dark" type="color" oninput="livePreviewSettings()" class="cute-color-input shrink-0">
+                            <div class="min-w-0">
+                                <p class="text-xs font-bold text-gray-700">สีหัวข้อ (Dark)</p>
+                                <p id="hex-dark" class="text-[11px] text-gray-400 font-mono">#831843</p>
+                            </div>
+                        </label>
+                        <label class="bg-white p-3 rounded-2xl border border-gray-200 flex items-center gap-3 cursor-pointer">
+                            <input id="col-bg" type="color" oninput="livePreviewSettings()" class="cute-color-input shrink-0">
+                            <div class="min-w-0">
+                                <p class="text-xs font-bold text-gray-700">สีพื้นหลังเว็บ</p>
+                                <p id="hex-bg" class="text-[11px] text-gray-400 font-mono">#fdf2f8</p>
+                            </div>
+                        </label>
+                        <label class="bg-white p-3 rounded-2xl border border-gray-200 flex items-center gap-3 cursor-pointer">
+                            <input id="col-soft" type="color" oninput="livePreviewSettings()" class="cute-color-input shrink-0">
+                            <div class="min-w-0">
+                                <p class="text-xs font-bold text-gray-700">สีพื้นอ่อน / ป้าย</p>
+                                <p id="hex-soft" class="text-[11px] text-gray-400 font-mono">#fce7f3</p>
+                            </div>
+                        </label>
+                        <label class="bg-white p-3 rounded-2xl border border-gray-200 flex items-center gap-3 cursor-pointer">
+                            <input id="col-card" type="color" oninput="livePreviewSettings()" class="cute-color-input shrink-0">
+                            <div class="min-w-0">
+                                <p class="text-xs font-bold text-gray-700">สีพื้นการ์ด</p>
+                                <p id="hex-card" class="text-[11px] text-gray-400 font-mono">#ffffff</p>
+                            </div>
+                        </label>
+                    </div>
+
+                    <!-- ลวดลายพื้นหลัง & ความโค้งมน -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-600 mb-1.5">ลวดลายพื้นหลัง (Background Pattern)</label>
+                            <select id="set-bg-pattern" onchange="livePreviewSettings()" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-gray-200 bg-white text-sm font-semibold focus:border-theme-primary focus:outline-none">
+                                <option value="dots">🫧 ลายจุดพาสเทลน่ารัก (Polka Dots)</option>
+                                <option value="grid">📐 ลายตารางสมุดคณิตศาสตร์ (Math Grid)</option>
+                                <option value="gradient">🌈 ไล่เฉดสีนุ่มนวล (Soft Gradient)</option>
+                                <option value="solid">✨ สีพื้นเรียบสบายตา (Solid Clean)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-600 mb-1.5">ความโค้งมนของปุ่มและการ์ด</label>
+                            <select id="set-radius-style" onchange="livePreviewSettings()" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-gray-200 bg-white text-sm font-semibold focus:border-theme-primary focus:outline-none">
+                                <option value="cute">🍬 โค้งมนกลมน่ารัก (Cute Pill)</option>
+                                <option value="modern">✨ โค้งมนทันสมัย (Modern Soft)</option>
+                                <option value="sharp">📐 เรียบคมชัดเจน (Clean Sharp)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ส่วนที่ 4: จัดการฟอนต์และตัวหนังสือทั้งแอป (เพิ่มฟอนต์เองได้) -->
+                <div class="bg-gray-50 rounded-3xl p-4 sm:p-5 border-2 border-gray-100 space-y-4">
+                    <h4 class="font-bold text-theme-dark text-base flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-full bg-theme-soft text-theme-primary flex items-center justify-center text-sm">4</span>
+                        จัดการฟอนต์และตัวหนังสือทั้งแอป (เพิ่มฟอนต์เองได้)
+                    </h4>
+
+                    <!-- ตัวอย่างตัวหนังสือแบบสด -->
+                    <div class="bg-white rounded-2xl p-4 border-2 border-theme-soft space-y-1">
+                        <p class="text-[11px] font-bold text-gray-400">ตัวอย่างตัวหนังสือบนแอป (เปลี่ยนตามจริงทันที):</p>
+                        <h5 class="font-cute text-lg sm:text-xl font-bold text-theme-dark thai-safe">ครูนุ่นสอนคณิต — บทที่ ๑ การบวกและลบเลข ✨</h5>
+                        <p class="text-sm text-gray-600 thai-safe">ตัวอย่างเนื้อหา: สวัสดีเด็กๆ ทุกคนค่ะ วันนี้เรามาฝึกทำแบบฝึกหัดคณิตศาสตร์ 1 + 2 = 3 กันนะคะ</p>
+                    </div>
+
+                    <!-- เลือกฟอนต์หัวข้อ / ฟอนต์เนื้อหา / ขนาดตัวอักษร -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-600 mb-1">ฟอนต์หัวข้อ (Headings)</label>
+                            <select id="set-font-heading" onchange="livePreviewSettings()" class="w-full px-3 py-2.5 rounded-xl border-2 border-gray-200 bg-white text-sm font-semibold focus:border-theme-primary focus:outline-none"></select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-600 mb-1">ฟอนต์เนื้อหา (Body)</label>
+                            <select id="set-font-body" onchange="livePreviewSettings()" class="w-full px-3 py-2.5 rounded-xl border-2 border-gray-200 bg-white text-sm font-semibold focus:border-theme-primary focus:outline-none"></select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-600 mb-1">ขนาดตัวหนังสือทั้งแอป</label>
+                            <select id="set-font-scale" onchange="livePreviewSettings()" class="w-full px-3 py-2.5 rounded-xl border-2 border-gray-200 bg-white text-sm font-semibold focus:border-theme-primary focus:outline-none">
+                                <option value="0.92">เล็กกะทัดรัด (92%)</option>
+                                <option value="1">ขนาดปกติ (100%)</option>
+                                <option value="1.08">ใหญ่อ่านง่าย (108%)</option>
+                                <option value="1.15">ใหญ่มากสำหรับเด็กเล็ก (115%)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- กล่องเพิ่มฟอนต์เอง (Google Fonts หรือ อัปโหลดไฟล์ฟอนต์) -->
+                    <div class="bg-white rounded-2xl p-4 border-2 border-dashed border-theme-primary/40 space-y-3">
+                        <p class="text-xs font-bold text-theme-dark flex items-center gap-1.5">
+                            <i class="fa-solid fa-font text-theme-primary"></i> เพิ่มฟอนต์ใหม่ด้วยตัวเอง (ใช้ได้ทั้งแอปทันที)
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <!-- วิธีที่ 1: เพิ่มจาก Google Fonts -->
+                            <div class="bg-theme-soft/35 p-3 rounded-xl space-y-2">
+                                <label class="block text-[11px] font-bold text-theme-dark">วิธีที่ 1: เพิ่มจาก Google Fonts (แนะนำ โหลดไวมาก)</label>
+                                <input id="custom-gfont-name" type="text" placeholder="พิมพ์ชื่อฟอนต์ เช่น Pattaya, Chonburi, Pridi" class="w-full px-3 py-2 rounded-lg border border-gray-200 bg-white text-xs focus:border-theme-primary focus:outline-none">
+                                <button type="button" onclick="addCustomGoogleFont()" class="w-full theme-btn bg-theme-primary text-white text-xs font-bold py-2 hover:opacity-90">
+                                    <i class="fa-solid fa-plus mr-1"></i> เพิ่มฟอนต์จาก Google Fonts
+                                </button>
+                            </div>
+                            <!-- วิธีที่ 2: อัปโหลดไฟล์ฟอนต์ (.woff2, .ttf, .otf) -->
+                            <div class="bg-gray-50 p-3 rounded-xl space-y-2 border border-gray-200">
+                                <label class="block text-[11px] font-bold text-gray-700">วิธีที่ 2: อัปโหลดไฟล์ฟอนต์ (.woff2, .ttf, .otf)</label>
+                                <input id="custom-filefont-name" type="text" placeholder="ตั้งชื่อฟอนต์ เช่น ฟอนต์ลายมือครูนุ่น" class="w-full px-3 py-2 rounded-lg border border-gray-200 bg-white text-xs focus:border-theme-primary focus:outline-none">
+                                <label class="cursor-pointer w-full theme-btn bg-gray-800 hover:bg-gray-900 text-white text-xs font-bold py-2 flex items-center justify-center gap-1.5">
+                                    <i class="fa-solid fa-upload"></i> เลือกไฟล์ฟอนต์เพื่อเพิ่ม
+                                    <input id="custom-filefont-input" type="file" accept=".woff2,.woff,.ttf,.otf" onchange="handleUploadCustomFont(event)" class="hidden">
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- รายการฟอนต์ที่แอดมินเพิ่มไว้ -->
+                        <div id="custom-fonts-list" class="flex flex-wrap gap-2 pt-1"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="px-6 py-4 bg-gray-50 border-t border-gray-200 flex flex-wrap items-center justify-between gap-2 shrink-0">
+                <button type="button" onclick="resetThemeToDefault()" class="text-xs font-bold text-gray-500 hover:text-rose-600 transition">
+                    <i class="fa-solid fa-rotate-left mr-1"></i> คืนค่าสีและฟอนต์เริ่มต้น
+                </button>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="cancelSiteSettings()" class="theme-btn bg-white border border-gray-300 text-gray-700 px-4 py-2.5 text-sm font-bold">ยกเลิก</button>
+                    <button type="button" onclick="saveSiteSettings()" class="theme-btn bg-theme-gradient text-white px-6 py-2.5 text-sm font-bold shadow-md hover:opacity-95">
+                        <i class="fa-solid fa-check mr-1"></i> บันทึกสีธีม ฟอนต์ & ไอคอน
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Modal วิธีเพิ่มเว็บลงหน้าจอมือถือ / ติดตั้งแอป (PWA) -->
+    <div id="modal-install-app" class="hidden fixed inset-0 bg-black/50 backdrop-blur-xs z-[105] flex items-center justify-center p-4">
+        <div class="bg-white rounded-[2rem] max-w-md w-full p-6 shadow-2xl border-4 border-theme-soft relative">
+            <button onclick="closeModal('modal-install-app')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-600">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="text-center space-y-3">
+                <div id="install-icon-preview" class="w-20 h-20 mx-auto rounded-[1.4rem] bg-theme-gradient shadow-lg border-2 border-white flex items-center justify-center text-4xl overflow-hidden">
+                    👩‍🏫
+                </div>
+                <h3 class="text-xl font-bold text-theme-dark">เพิ่ม "<span id="install-site-name">ครูนุ่นสอนคณิต</span>" ลงหน้าจอ</h3>
+                <p class="text-xs text-gray-500">บันทึกลงหน้าจอมือถือหรือคอมพิวเตอร์ เพื่อให้เปิดเข้าเรียนได้ง่ายเหมือนแอป พร้อมโชว์รูปไอคอนน่ารักๆ ค่ะ</p>
+            </div>
+
+            <!-- ปุ่มติดตั้งอัตโนมัติ (แสดงเมื่อเบราว์เซอร์รองรับ PWA Install Prompt) -->
+            <div id="pwa-install-btn-wrap" class="hidden mt-4">
+                <button onclick="triggerPwaInstall()" class="w-full theme-btn bg-theme-gradient text-white font-bold py-3 shadow-md hover:opacity-95 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-circle-down"></i> ติดตั้งลงหน้าจออัตโนมัติ
+                </button>
+            </div>
+
+            <div class="mt-5 space-y-3 text-xs sm:text-sm">
+                <div class="bg-theme-soft/60 p-3.5 rounded-2xl border border-theme-soft">
+                    <p class="font-bold text-theme-dark mb-1"><i class="fa-brands fa-apple mr-1.5"></i>สำหรับ iPhone / iPad (Safari)</p>
+                    <p class="text-gray-600 leading-relaxed">1. กดปุ่ม <strong>แชร์ (Share)</strong> <i class="fa-solid fa-arrow-up-from-bracket text-theme-primary"></i> ด้านล่างจอ<br>2. เลื่อนลงแล้วกด <strong>"เพิ่มไปยังหน้าจอโฮม" (Add to Home Screen)</strong><br>3. กด <strong>"เพิ่ม"</strong> รูปไอคอนจะไปอยู่บนหน้าจอทันทีค่ะ</p>
+                </div>
+                <div class="bg-gray-50 p-3.5 rounded-2xl border border-gray-200">
+                    <p class="font-bold text-gray-800 mb-1"><i class="fa-brands fa-android text-emerald-600 mr-1.5"></i>สำหรับ Android (Chrome)</p>
+                    <p class="text-gray-600 leading-relaxed">1. กดปุ่ม <strong>จุด 3 จุด (⋮)</strong> มุมขวาบน<br>2. เลือก <strong>"เพิ่มลงในหน้าจอหลัก" (Add to Home screen)</strong> หรือ <strong>"ติดตั้งแอป"</strong></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. Modal เพิ่มระดับชั้นใหม่ -->
+    <div id="modal-add-level" class="hidden fixed inset-0 bg-black/50 backdrop-blur-xs z-[100] flex items-center justify-center p-4">
+        <div class="bg-white rounded-[2rem] max-w-md w-full p-6 shadow-2xl border-4 border-theme-soft relative">
+            <button onclick="closeModal('modal-add-level')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center text-gray-600"><i class="fa-solid fa-xmark"></i></button>
+            <h3 class="text-xl font-bold text-theme-dark mb-4">➕ เพิ่มระดับชั้นใหม่</h3>
+            <form onsubmit="handleAddLevel(event)" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-bold text-gray-600 mb-1">กลุ่มระดับชั้น</label>
+                    <select id="new-level-group" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-gray-200 text-sm">
+                        <option value="อนุบาล">อนุบาล</option>
+                        <option value="ประถมศึกษา">ประถมศึกษา</option>
+                        <option value="มัธยมต้น">มัธยมต้น</option>
+                        <option value="มัธยมปลาย">มัธยมปลาย</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-600 mb-1">ชื่อระดับชั้น (เช่น ติวสอบเข้า ม.1)</label>
+                    <input id="new-level-name" type="text" required class="w-full px-3.5 py-2.5 rounded-xl border-2 border-gray-200 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-600 mb-1">อิโมจิประจำชั้น</label>
+                    <input id="new-level-emoji" type="text" value="🌟" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-gray-200 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-600 mb-1">อัปโหลดรูปภาพหน้าปก (ไม่บังคับ)</label>
+                    <input id="new-level-img" type="file" accept="image/*" class="w-full text-xs">
+                </div>
+                <button type="submit" class="w-full theme-btn bg-theme-gradient text-white font-bold py-3 shadow-md">บันทึกระดับชั้น</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 5. Modal เปลี่ยนรูปภาพปกระดับชั้น -->
+    <div id="modal-edit-level-img" class="hidden fixed inset-0 bg-black/50 backdrop-blur-xs z-[100] flex items-center justify-center p-4">
+        <div class="bg-white rounded-[2rem] max-w-md w-full p-6 shadow-2xl border-4 border-theme-soft relative">
+            <button onclick="closeModal('modal-edit-level-img')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center text-gray-600"><i class="fa-solid fa-xmark"></i></button>
+            <h3 class="text-xl font-bold text-theme-dark mb-1">🖼️ อัปโหลดรูปภาพประจำระดับชั้น</h3>
+            <p id="edit-level-img-name" class="text-xs text-gray-500 mb-4"></p>
+            <form onsubmit="handleUpdateLevelImage(event)" class="space-y-4">
+                <input id="edit-level-img-id" type="hidden">
+                <div id="edit-level-img-preview-box" class="h-36 rounded-2xl bg-theme-soft/60 border-2 border-theme-soft overflow-hidden flex items-center justify-center text-gray-400 text-xs">
+                    ยังไม่ได้เลือกรูปภาพ
+                </div>
+                <input id="edit-level-img-input" type="file" accept="image/*" required onchange="previewImageInput(event, 'edit-level-img-preview-box')" class="w-full text-sm border-2 border-dashed border-theme-soft p-3.5 rounded-2xl bg-gray-50">
+                <button type="submit" class="w-full theme-btn bg-theme-gradient text-white font-bold py-3 shadow-md">บันทึกรูปภาพหน้าปก</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 6. Modal เพิ่ม / แก้ไขบทเรียน -->
+    <div id="modal-chapter" class="hidden fixed inset-0 bg-black/50 backdrop-blur-xs z-[100] flex items-center justify-center p-4">
+        <div class="bg-white rounded-[2rem] max-w-md w-full p-6 shadow-2xl border-4 border-theme-soft relative max-h-[92vh] overflow-y-auto">
+            <button onclick="closeModal('modal-chapter')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center text-gray-600"><i class="fa-solid fa-xmark"></i></button>
+            <h3 id="modal-chapter-title" class="text-xl font-bold text-theme-dark mb-4">📘 เพิ่มหัวข้อบทเรียน</h3>
+            <form onsubmit="handleSaveChapter(event)" class="space-y-3.5">
+                <input id="chapter-edit-id" type="hidden">
+                <div>
+                    <label class="block text-xs font-bold text-gray-600 mb-1">ภาคเรียน</label>
+                    <select id="chapter-term-input" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-gray-200 text-sm">
+                        <option value="1">ภาคเรียนที่ 1 (เทอม 1)</option>
+                        <option value="2">ภาคเรียนที่ 2 (เทอม 2)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-600 mb-1">ชื่อบทเรียน / หัวข้อ</label>
+                    <input id="chapter-title-input" type="text" required placeholder="เช่น บทที่ 1 จำนวนนับไม่เกิน 100" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-gray-200 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-600 mb-1">คำอธิบายสั้นๆ</label>
+                    <textarea id="chapter-desc-input" rows="2" placeholder="รายละเอียดเนื้อหาในบทนี้..." class="w-full px-3.5 py-2.5 rounded-xl border-2 border-gray-200 text-sm"></textarea>
+                </div>
+                <div class="space-y-2">
+                    <label class="block text-xs font-bold text-gray-600">อัปโหลดรูปภาพน่าสนใจประจำบทเรียน</label>
+                    <div id="chapter-img-preview-box" class="h-32 rounded-2xl bg-theme-soft/60 border-2 border-theme-soft overflow-hidden flex items-center justify-center text-gray-400 text-xs">
+                        ยังไม่มีรูปปกบทเรียน
+                    </div>
+                    <input id="chapter-img-input" type="file" accept="image/*" onchange="previewImageInput(event, 'chapter-img-preview-box')" class="w-full text-xs border-2 border-dashed border-theme-soft p-2.5 rounded-xl bg-gray-50">
+                </div>
+                <div class="flex items-center justify-between bg-gray-50 p-3 rounded-xl">
+                    <span class="text-xs font-bold text-gray-700">เปิดให้นักเรียนมองเห็นทันที</span>
+                    <label class="toggle-switch">
+                        <input id="chapter-open-input" type="checkbox" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                <button type="submit" class="w-full theme-btn bg-theme-gradient text-white font-bold py-3 shadow-md">บันทึกบทเรียน</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 7. Modal เพิ่มไฟล์สื่อการสอน PDF / ลิงค์เกม -->
+    <div id="modal-add-file" class="hidden fixed inset-0 bg-black/50 backdrop-blur-xs z-[100] flex items-center justify-center p-4">
+        <div class="bg-white rounded-[2rem] max-w-md w-full p-6 shadow-2xl border-4 border-theme-soft relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeModal('modal-add-file')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center text-gray-600"><i class="fa-solid fa-xmark"></i></button>
+            <h3 id="modal-add-file-heading" class="text-xl font-bold text-theme-dark mb-4">📎 เพิ่มไฟล์ PDF / ลิงค์เกม</h3>
+            <form onsubmit="handleAddFile(event)" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-bold text-gray-600 mb-1">หมวดหมู่สื่อการสอน</label>
+                    <select id="file-type-input" onchange="toggleFileFormFields()" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-gray-200 text-sm font-semibold">
+                        <option value="plan">📋 แผนการสอน (PDF / รูปภาพ)</option>
+                        <option value="knowledge">📖 ใบความรู้ (PDF / รูปภาพ)</option>
+                        <option value="worksheet">✏️ แบบฝึกหัด (PDF / รูปภาพ)</option>
+                        <option value="exam">📝 ข้อสอบ (PDF / รูปภาพ)</option>
+                        <option value="game">🎮 ช่องเชื่อมลิงค์เกมคณิตศาสตร์</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-600 mb-1">ชื่อสื่อ / หัวข้อ</label>
+                    <input id="file-title-input" type="text" required placeholder="เช่น แบบฝึกหัดการบวกเลขชุดที่ 1" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-gray-200 text-sm">
+                </div>
+                <div id="file-upload-wrap" class="space-y-1.5">
+                    <label class="block text-xs font-bold text-gray-600">อัปโหลดไฟล์ PDF หรือ รูปภาพประกอบ</label>
+                    <input id="file-obj-input" type="file" accept=".pdf,application/pdf,image/*" class="w-full text-xs border-2 border-dashed border-theme-soft p-3.5 rounded-xl bg-theme-soft/25">
+                    <p class="text-[11px] text-gray-400">รองรับไฟล์ .PDF, .PNG, .JPG (เปิดดูออนไลน์แบบป้องกันการดาวน์โหลดอัตโนมัติ)</p>
+                </div>
+                <div id="file-link-wrap" class="hidden space-y-1.5">
+                    <label class="block text-xs font-bold text-purple-700">🎮 ช่องเชื่อมลิงค์เกมคณิตศาสตร์ (URL)</label>
+                    <input id="file-link-input" type="url" placeholder="วางลิงค์เกม เช่น https://wordwall.net/..." class="w-full px-3.5 py-2.5 rounded-xl border-2 border-purple-200 focus:border-purple-500 focus:outline-none text-sm">
+                    <p class="text-[11px] text-gray-400">รองรับลิงค์จาก Wordwall, Kahoot, Quizizz, Liveworksheets หรือเว็บเกมอื่นๆ</p>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-600 mb-1">คำอธิบาย / คำชี้แจงเพิ่มเติม</label>
+                    <textarea id="file-note-input" rows="2" placeholder="คำชี้แจงสำหรับนักเรียน..." class="w-full px-3.5 py-2.5 rounded-xl border-2 border-gray-200 text-sm"></textarea>
+                </div>
+                <div class="flex items-center justify-between bg-gray-50 p-3 rounded-xl">
+                    <span class="text-xs font-bold text-gray-700">เปิดให้นักเรียนดูทันที</span>
+                    <label class="toggle-switch">
+                        <input id="file-open-input" type="checkbox" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                <button type="submit" class="w-full theme-btn bg-theme-gradient text-white font-bold py-3 shadow-md">บันทึกสื่อการสอน</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 8. Modal เปิดดูไฟล์แบบป้องกันการดาวน์โหลด (Protected Viewer) -->
+    <div id="modal-viewer" class="hidden fixed inset-0 bg-black/75 backdrop-blur-xs z-[115] flex items-center justify-center p-3 sm:p-5">
+        <div class="bg-white rounded-[2rem] max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl border-4 border-theme-soft overflow-hidden">
+            <div class="px-5 py-3.5 bg-theme-gradient text-white flex items-center justify-between gap-3 shrink-0">
+                <div class="min-w-0">
+                    <span id="viewer-badge" class="text-[11px] bg-white/20 px-2.5 py-0.5 rounded-full font-bold"></span>
+                    <h3 id="viewer-title" class="text-base sm:text-lg font-bold truncate mt-0.5"></h3>
+                </div>
+                <button onclick="closeModal('modal-viewer')" class="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-white shrink-0">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="viewer-content" class="p-4 sm:p-6 overflow-y-auto flex-1 bg-gray-50 space-y-4"></div>
+            <div class="px-5 py-2.5 bg-white border-t border-gray-100 text-center text-[11px] text-gray-400">
+                🛡️ โหมดดูออนไลน์เท่านั้น • สงวนลิขสิทธิ์ห้องเรียนครูนุ่นสอนคณิต (ปิดการดาวน์โหลดและคัดลอก)
+            </div>
+        </div>
+    </div>
+
+    <!-- 9. Modal ยืนยันการลบ (แทน confirm()) -->
+    <div id="modal-confirm" class="hidden fixed inset-0 bg-black/50 backdrop-blur-xs z-[125] flex items-center justify-center p-4">
+        <div class="bg-white rounded-[2rem] max-w-sm w-full p-6 text-center shadow-2xl border-4 border-rose-100 space-y-4">
+            <div class="w-14 h-14 mx-auto rounded-full bg-rose-100 text-rose-600 text-2xl flex items-center justify-center">
+                <i class="fa-solid fa-trash-can"></i>
+            </div>
+            <h3 id="confirm-title" class="text-lg font-bold text-gray-800">ยืนยันการลบ?</h3>
+            <p id="confirm-msg" class="text-xs text-gray-500"></p>
+            <div class="flex gap-2 justify-center pt-2">
+                <button onclick="closeModal('modal-confirm')" class="flex-1 theme-btn bg-gray-100 text-gray-700 font-bold py-2.5 text-sm">ยกเลิก</button>
+                <button id="confirm-ok-btn" class="flex-1 theme-btn bg-rose-500 text-white font-bold py-2.5 text-sm shadow-md">ยืนยันลบ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- โอเวอร์เลย์โหลดข้อมูล / อัปโหลดไฟล์ -->
+    <div id="global-loader" class="hidden fixed inset-0 bg-black/45 backdrop-blur-xs z-[140] flex items-center justify-center p-4">
+        <div class="bg-white rounded-[2rem] px-7 py-5 shadow-2xl border-4 border-theme-primary flex items-center gap-4">
+            <div class="w-9 h-9 border-4 border-theme-soft border-t-theme-primary rounded-full animate-spin"></div>
+            <div>
+                <p id="loader-title" class="font-bold text-theme-dark text-base">กำลังโหลดข้อมูล...</p>
+                <p id="loader-sub" class="text-xs text-gray-500">รอสักครู่นะคะ 💖</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast แจ้งเตือนมุมล่าง -->
+    <div id="toast-box" class="fixed bottom-20 lg:bottom-6 right-4 z-[130] space-y-2 pointer-events-none"></div>
+
+    <!-- ================= JAVASCRIPT ================= -->
+    <script>
+        /* =========================================================
+           1. การตั้งค่าพื้นฐาน & ชุดสีธีมสำเร็จรูป 12 โทนสี
+           ========================================================= */
+        // ลิงก์ Web App URL จาก Google Apps Script สำหรับเชื่อมต่อฐานข้อมูล Google Sheets และ Google Drive จริง
+        const GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbzGnRrODyDGVUiolengiwQMAc6V4T14nRpoLlsW0zlRjtVlGtKU77eUiHSn1dgpgkbA/exec';
+
+        const ADMIN_USER = 'krunoon';
+        const ADMIN_PASS = 'Noon@452656';
+
+        // คีย์สำหรับแคชข้อมูลฝั่งผู้ใช้ (Stale-While-Revalidate ช่วยให้เปิดเว็บไวมากแม้คนเข้าดูพร้อมกันเยอะ)
+        const LOCAL_CACHE_KEY = 'KRUNOON_APP_CACHE_V2';
+        const VAULT_PAGE_SIZE = 24;
+
+        // รายชื่อฟอนต์ภาษาไทยมาตรฐานที่มีให้เลือกใช้ทันที
+        const BUILTIN_FONTS = [
+            { id: 'Mali',            label: 'Mali (ลายมือน่ารัก เหมาะกับหัวข้อ)', family: "'Mali', 'Prompt', cursive" },
+            { id: 'Prompt',          label: 'Prompt (ทันสมัย อ่านง่ายสบายตา)',    family: "'Prompt', sans-serif" },
+            { id: 'Itim',            label: 'Itim (กลมมน น่ารักสดใส)',            family: "'Itim', cursive" },
+            { id: 'Kanit',           label: 'Kanit (คมชัด เป็นระเบียบ)',          family: "'Kanit', sans-serif" },
+            { id: 'Mitr',            label: 'Mitr (นุ่มนวล เป็นกันเอง)',          family: "'Mitr', sans-serif" },
+            { id: 'Sriracha',        label: 'Sriracha (ลายมือพู่กันน่ารัก)',      family: "'Sriracha', cursive" },
+            { id: 'Sarabun',         label: 'Sarabun (ทางการ อ่านข้อสอบชัด)',    family: "'Sarabun', sans-serif" },
+            { id: 'Noto Sans Thai',  label: 'Noto Sans Thai (มาตรฐานอ่านง่าย)',   family: "'Noto Sans Thai', sans-serif" },
+            { id: 'K2D',             label: 'K2D (มีหัว อ่านง่ายสำหรับเด็ก)',     family: "'K2D', sans-serif" },
+            { id: 'Charm',           label: 'Charm (ลายมือสวยงามอ่อนช้อย)',      family: "'Charm', cursive" }
+        ];
+
+        // ชุดสีธีมสำเร็จรูป 12 โทนสีสำหรับแอดมินเลือกใช้หรือนำไปผสมต่อได้
+        const THEME_PRESETS = [
+            { id: 'strawberry', name: 'ชมพูสตรอว์เบอร์รี', primary: '#ec4899', secondary: '#f472b6', dark: '#831843', bg: '#fdf2f8', soft: '#fce7f3', card: '#ffffff' },
+            { id: 'sky',        name: 'ฟ้าเบบี้บลู',       primary: '#0ea5e9', secondary: '#38bdf8', dark: '#0c4a6e', bg: '#f0f9ff', soft: '#e0f2fe', card: '#ffffff' },
+            { id: 'matcha',     name: 'เขียวมัทฉะมิ้นต์',   primary: '#10b981', secondary: '#34d399', dark: '#065f46', bg: '#ecfdf5', soft: '#d1fae5', card: '#ffffff' },
+            { id: 'lavender',   name: 'ม่วงลาเวนเดอร์',     primary: '#8b5cf6', secondary: '#a78bfa', dark: '#4c1d95', bg: '#f5f3ff', soft: '#ede9fe', card: '#ffffff' },
+            { id: 'peach',      name: 'พีชพาสเทล',         primary: '#f97316', secondary: '#fb923c', dark: '#7c2d12', bg: '#fff7ed', soft: '#ffedd5', card: '#ffffff' },
+            { id: 'lemon',      name: 'เหลืองเลมอนฮันนี่',  primary: '#eab308', secondary: '#facc15', dark: '#713f12', bg: '#fefce8', soft: '#fef9c3', card: '#ffffff' },
+            { id: 'tiffany',    name: 'ทิฟฟานี่อควา',       primary: '#14b8a6', secondary: '#2dd4bf', dark: '#134e4a', bg: '#f0fdfa', soft: '#ccfbf1', card: '#ffffff' },
+            { id: 'coral',      name: 'คอรัลซันเซ็ต',       primary: '#f43f5e', secondary: '#fb7185', dark: '#881337', bg: '#fff1f2', soft: '#ffe4e6', card: '#ffffff' },
+            { id: 'indigo',     name: 'น้ำเงินกาแล็กซี',    primary: '#4f46e5', secondary: '#818cf8', dark: '#312e81', bg: '#eef2ff', soft: '#e0e7ff', card: '#ffffff' },
+            { id: 'caramel',    name: 'โกโก้คาราเมล',       primary: '#b45309', secondary: '#d97706', dark: '#451a03', bg: '#fffbeb', soft: '#fef3c7', card: '#ffffff' },
+            { id: 'berry',      name: 'องุ่นเบอร์รี',        primary: '#c026d3', secondary: '#e879f9', dark: '#701a75', bg: '#fdf4ff', soft: '#fae8ff', card: '#ffffff' },
+            { id: 'unicorn',    name: 'ยูนิคอร์นพาสเทล',    primary: '#ec4899', secondary: '#6366f1', dark: '#581c87', bg: '#faf5ff', soft: '#f3e8ff', card: '#ffffff' }
+        ];
+
+        const FILE_TYPE_META = {
+            plan:      { label: 'แผนการสอน',         icon: '📋', color: 'bg-blue-100 text-blue-800' },
+            knowledge: { label: 'ใบความรู้',          icon: '📖', color: 'bg-emerald-100 text-emerald-800' },
+            worksheet: { label: 'แบบฝึกหัด',          icon: '✏️', color: 'bg-amber-100 text-amber-800' },
+            exam:      { label: 'ข้อสอบ',             icon: '📝', color: 'bg-rose-100 text-rose-800' },
+            game:      { label: 'ลิงค์เกมคณิตศาสตร์', icon: '🎮', color: 'bg-purple-100 text-purple-800' }
+        };
+
+        // ข้อมูลเริ่มต้นของแอปพลิเคชัน
+        function createDefaultData() {
+            return {
+                settings: {
+                    siteName: 'ครูนุ่นสอนคณิต',
+                    siteSubtitle: 'เตรียมอนุบาล – ม.6 เรียนสนุก เข้าใจง่าย',
+                    siteIcon: '',
+                    mascotEmoji: '👩‍🏫',
+                    theme: {
+                        primary: '#ec4899',
+                        secondary: '#f472b6',
+                        dark: '#831843',
+                        bg: '#fdf2f8',
+                        soft: '#fce7f3',
+                        card: '#ffffff',
+                        pattern: 'dots',
+                        radius: 'cute'
+                    },
+                    typography: {
+                        headingFont: 'Mali',
+                        bodyFont: 'Prompt',
+                        fontScale: 1,
+                        customFonts: []
+                    }
+                },
+                levels: [
+                    {
+                        id: 'pre-k', group: 'อนุบาล', name: 'เตรียมอนุบาล', emoji: '🧸', coverImage: '', isOpen: true,
+                        chapters: [
+                            {
+                                id: 'ch_pk_1', term: '1', title: 'บทที่ 1 รู้จักตัวเลข 1-5 แสนสนุก', desc: 'ฝึกนับจำนวนด้วยภาพสัตว์น่ารักๆ', coverImage: '', isOpen: true,
+                                files: [
+                                    { id: 'f_pk_1', type: 'knowledge', title: 'ใบความรู้ภาพสี ตัวเลข 1-5', fileName: '', fileData: '', fileMime: '', isDriveFile: false, linkUrl: '', note: 'ชวนน้องๆ ชี้นับจำนวนสัตว์ในภาพพร้อมผู้ปกครองค่ะ', isOpen: true },
+                                    { id: 'f_pk_2', type: 'game', title: 'เกมจับคู่ตัวเลข 1-5', fileName: '', fileData: '', fileMime: '', isDriveFile: false, linkUrl: 'https://wordwall.net', note: 'กดลิงค์เพื่อเข้าไปเล่นเกมจับคู่ตัวเลขได้เลยค่ะ', isOpen: true }
+                                ]
+                            }
+                        ]
+                    },
+                    { id: 'k1', group: 'อนุบาล', name: 'อนุบาล 1', emoji: '🐣', coverImage: '', isOpen: true, chapters: [] },
+                    { id: 'k2', group: 'อนุบาล', name: 'อนุบาล 2', emoji: '🐥', coverImage: '', isOpen: true, chapters: [] },
+                    { id: 'k3', group: 'อนุบาล', name: 'อนุบาล 3', emoji: '🐰', coverImage: '', isOpen: true, chapters: [] },
+                    {
+                        id: 'p1', group: 'ประถมศึกษา', name: 'ประถมศึกษาปีที่ 1', emoji: '🎒', coverImage: '', isOpen: true,
+                        chapters: [
+                            {
+                                id: 'ch_p1_1', term: '1', title: 'บทที่ 1 จำนวนนับ 1 ถึง 10 และ 0', desc: 'การนับ การเขียนตัวเลขฮินดูอารบิกและเลขไทย', coverImage: '', isOpen: true,
+                                files: [
+                                    { id: 'f_p1_1', type: 'plan', title: 'แผนการสอน เรื่อง จำนวนนับ 1-10', fileName: '', fileData: '', fileMime: '', isDriveFile: false, linkUrl: '', note: 'แผนการจัดการเรียนรู้ 5 ชั่วโมง พร้อมกิจกรรมนำเข้าสู่บทเรียน', isOpen: true },
+                                    { id: 'f_p1_2', type: 'worksheet', title: 'แบบฝึกหัดการบวกเลขไม่เกิน 10', fileName: '', fileData: '', fileMime: '', isDriveFile: false, linkUrl: '', note: 'ฝึกทำในสมุดแล้วตรวจคำตอบกับครูนุ่นในห้องเรียนค่ะ', isOpen: true }
+                                ]
+                            },
+                            { id: 'ch_p1_2', term: '2', title: 'บทที่ 8 การบอกตำแหน่งและอันดับที่', desc: 'เรียนรู้ตำแหน่งซ้าย ขวา หน้า หลัง', coverImage: '', isOpen: true, files: [] }
+                        ]
+                    },
+                    { id: 'p2', group: 'ประถมศึกษา', name: 'ประถมศึกษาปีที่ 2', emoji: '✏️', coverImage: '', isOpen: true, chapters: [] },
+                    { id: 'p3', group: 'ประถมศึกษา', name: 'ประถมศึกษาปีที่ 3', emoji: '📘', coverImage: '', isOpen: true, chapters: [] },
+                    { id: 'p4', group: 'ประถมศึกษา', name: 'ประถมศึกษาปีที่ 4', emoji: '📏', coverImage: '', isOpen: true, chapters: [] },
+                    { id: 'p5', group: 'ประถมศึกษา', name: 'ประถมศึกษาปีที่ 5', emoji: '🧮', coverImage: '', isOpen: true, chapters: [] },
+                    { id: 'p6', group: 'ประถมศึกษา', name: 'ประถมศึกษาปีที่ 6', emoji: '🏆', coverImage: '', isOpen: true, chapters: [] },
+                    {
+                        id: 'm1', group: 'มัธยมต้น', name: 'มัธยมศึกษาปีที่ 1', emoji: '📐', coverImage: '', isOpen: true,
+                        chapters: [
+                            {
+                                id: 'ch_m1_1', term: '1', title: 'บทที่ 1 จำนวนเต็ม', desc: 'การบวก ลบ คูณ หารจำนวนเต็ม และสมบัติของจำนวนเต็ม', coverImage: '', isOpen: true,
+                                files: [
+                                    { id: 'f_m1_1', type: 'exam', title: 'แนวข้อสอบกลางภาค เรื่อง จำนวนเต็ม', fileName: '', fileData: '', fileMime: '', isDriveFile: false, linkUrl: '', note: 'ข้อสอบปรนัย 20 ข้อ สำหรับทบทวนก่อนสอบจริง', isOpen: true }
+                                ]
+                            }
+                        ]
+                    },
+                    { id: 'm2', group: 'มัธยมต้น', name: 'มัธยมศึกษาปีที่ 2', emoji: '📊', coverImage: '', isOpen: true, chapters: [] },
+                    { id: 'm3', group: 'มัธยมต้น', name: 'มัธยมศึกษาปีที่ 3', emoji: '🧭', coverImage: '', isOpen: true, chapters: [] },
+                    { id: 'm4', group: 'มัธยมปลาย', name: 'มัธยมศึกษาปีที่ 4', emoji: '📈', coverImage: '', isOpen: true, chapters: [] },
+                    { id: 'm5', group: 'มัธยมปลาย', name: 'มัธยมศึกษาปีที่ 5', emoji: '⚛️', coverImage: '', isOpen: true, chapters: [] },
+                    { id: 'm6', group: 'มัธยมปลาย', name: 'มัธยมศึกษาปีที่ 6', emoji: '🎓', coverImage: '', isOpen: true, chapters: [] }
+                ]
+            };
+        }
+
+        // สถานะแอปในหน่วยความจำ (In-Memory State + ซิงค์ Google Sheets เมื่อรันบน Apps Script)
+        let appData = createDefaultData();
+        let isAdminLoggedIn = false;
+        let isPreviewAsViewer = false;
+        let sessionAdminUser = '';
+        let sessionAdminPass = '';
+
+        let currentLevelGroup = 'all';
+        let currentLevelId = null;
+        let currentTerm = '1';
+        let currentChapterId = null;
+        let currentFileTypeFilter = 'all';
+        let vaultVisibleLimit = VAULT_PAGE_SIZE;
+
+        // ตัวแปรสำรองชั่วคราวขณะแอดมินกำลังปรับสีธีมและฟอนต์ใน Modal (เผื่อกดยกเลิก)
+        let settingsBackup = null;
+        let tempUploadedIconUrl = '';
+        let tempMascotEmoji = '👩‍🏫';
+        let tempCustomFonts = [];
+        let deferredPwaPrompt = null;
+        let currentManifestBlobUrl = null;
+
+        function isAdminMode() {
+            return isAdminLoggedIn && !isPreviewAsViewer;
+        }
+
+        /* =========================================================
+           2. ระบบเชื่อมต่อ Google Apps Script (Google Sheets & Drive)
+           ========================================================= */
+        function getBackendMode() {
+            if (typeof google !== 'undefined' && google.script && google.script.run) {
+                return 'gas-internal';
+            }
+            if (GAS_WEBAPP_URL && GAS_WEBAPP_URL.trim().startsWith('http')) {
+                return 'gas-external';
+            }
+            return 'local';
+        }
+
+        function updateCloudStatusBadge() {
+            const badge = document.getElementById('cloud-status-badge');
+            if (!badge) return;
+            const mode = getBackendMode();
+            if (mode === 'gas-internal') {
+                badge.textContent = '☁️ เชื่อมต่อ Google Sheets แล้ว';
+                badge.className = 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 px-2.5 py-0.5 rounded-full text-[11px] font-bold';
+            } else if (mode === 'gas-external') {
+                badge.textContent = '☁️ เชื่อมต่อ Google Sheets (Web App) แล้ว';
+                badge.className = 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 px-2.5 py-0.5 rounded-full text-[11px] font-bold';
+            } else {
+                badge.textContent = '💾 โหมดทดสอบ (Local)';
+                badge.className = 'bg-gray-700 text-gray-200 px-2.5 py-0.5 rounded-full text-[11px] font-bold';
+            }
+        }
+
+        function callGasServer(action, payload = {}) {
+            const mode = getBackendMode();
+            if (mode === 'gas-internal') {
+                return new Promise((resolve, reject) => {
+                    const runner = google.script.run
+                        .withSuccessHandler(resolve)
+                        .withFailureHandler(reject);
+                    if (action === 'load') {
+                        runner.apiLoadData();
+                    } else if (action === 'login') {
+                        runner.apiLogin(payload.user, payload.pass);
+                    } else if (action === 'save') {
+                        runner.apiSaveData(payload.dataJson, payload.user, payload.pass);
+                    } else if (action === 'upload') {
+                        runner.apiUploadFile(payload.filePayload, payload.user, payload.pass);
+                    } else {
+                        reject(new Error('ไม่รองรับคำสั่ง: ' + action));
+                    }
+                });
+            }
+
+            if (mode === 'gas-external') {
+                if (action === 'load') {
+                    return fetch(`${GAS_WEBAPP_URL}?action=load`, {
+                        method: 'GET',
+                        redirect: 'follow'
+                    }).then(r => r.json());
+                }
+                return fetch(GAS_WEBAPP_URL, {
+                    method: 'POST',
+                    redirect: 'follow',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action, ...payload })
+                }).then(r => r.json());
+            }
+
+            return Promise.resolve({ ok: false, error: 'โหมดทดสอบไม่ได้เชื่อมต่อเซิร์ฟเวอร์' });
+        }
+
+        function saveLocalCacheSnapshot(dataObj) {
+            try {
+                const str = JSON.stringify(dataObj);
+                // บันทึกลง localStorage เฉพาะเมื่อขนาดไม่เกิน 3.5MB เพื่อไม่ให้เต็มโควต้าเบราว์เซอร์
+                if (str.length < 3500000) {
+                    localStorage.setItem(LOCAL_CACHE_KEY, str);
+                }
+            } catch (e) {
+                // ข้ามอย่างปลอดภัยกรณีผู้ใช้เปิดโหมดไม่ระบุตัวตนหรือพื้นที่เต็ม
+            }
+        }
+
+        function loadLocalCacheSnapshot() {
+            try {
+                const raw = localStorage.getItem(LOCAL_CACHE_KEY);
+                if (!raw) return null;
+                const parsed = JSON.parse(raw);
+                if (parsed && Array.isArray(parsed.levels)) return parsed;
+            } catch (e) {
+                return null;
+            }
+            return null;
+        }
+
+        async function initAppFromCloud(manualTrigger = false) {
+            updateCloudStatusBadge();
+            const mode = getBackendMode();
+
+            // 1. แสดงข้อมูลจากแคชเครื่องผู้ใช้ทันที (0ms) เพื่อให้คนจำนวนมากเปิดเว็บได้ไวไม่ค้าง
+            if (!manualTrigger) {
+                const cachedLocal = loadLocalCacheSnapshot();
+                if (cachedLocal) {
+                    appData = cachedLocal;
+                    ensureSettingsIntegrity();
+                    applySiteSettings();
+                    refreshActiveView();
+                }
+            }
+
+            if (mode === 'local') {
+                if (manualTrigger) showToast('กำลังใช้งานโหมดพรีวิว (ยังไม่เชื่อมต่อ Google Sheets)', 'info');
+                return;
+            }
+            try {
+                if (manualTrigger || !loadLocalCacheSnapshot()) {
+                    showLoader('กำลังดึงข้อมูลห้องเรียนครูนุ่น...', 'กำลังซิงค์ข้อมูลล่าสุดจากเซิร์ฟเวอร์');
+                }
+                const res = await callGasServer('load');
+                if (res && res.ok && res.data && Array.isArray(res.data.levels)) {
+                    appData = res.data;
+                    ensureSettingsIntegrity();
+                    saveLocalCacheSnapshot(appData);
+                    applySiteSettings();
+                    refreshActiveView();
+                    if (manualTrigger) showToast('อัปเดตข้อมูลล่าสุดจาก Google Sheets แล้วค่ะ ☁️', 'success');
+                } else if (manualTrigger) {
+                    showToast('เชื่อมต่อ Google Sheets สำเร็จ (ใช้ข้อมูลเริ่มต้น)', 'info');
+                }
+            } catch (err) {
+                console.error(err);
+                if (manualTrigger) showToast('ไม่สามารถดึงข้อมูลจาก Google Sheets ได้ค่ะ', 'error');
+            } finally {
+                hideLoader();
+            }
+        }
+
+        let saveSyncTimer = null;
+        function saveAppData() {
+            saveLocalCacheSnapshot(appData);
+            const mode = getBackendMode();
+            if (mode !== 'local' && isAdminLoggedIn) {
+                clearTimeout(saveSyncTimer);
+                saveSyncTimer = setTimeout(async () => {
+                    try {
+                        const res = await callGasServer('save', {
+                            dataJson: JSON.stringify(appData),
+                            user: sessionAdminUser,
+                            pass: sessionAdminPass
+                        });
+                        if (!res || !res.ok) {
+                            showToast(res?.error || 'บันทึกขึ้น Google Sheets ไม่สำเร็จ', 'error');
+                        }
+                    } catch (err) {
+                        console.error(err);
+                        showToast('ซิงค์ขึ้น Google Sheets ไม่สำเร็จค่ะ', 'error');
+                    }
+                }, 300);
+            }
+        }
+
+        function readFileAsDataURL(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = () => reject(new Error('อ่านไฟล์ไม่สำเร็จ'));
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // ปรับขนาดรูปไอคอนให้เป็นสี่เหลี่ยมจัตุรัสคมชัด (512x512 PNG) เพื่อแสดงบนหน้าจอมือถือได้สวยที่สุด
+        function resizeSquareIconToDataUrl(file, size = 512) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        canvas.width = size;
+                        canvas.height = size;
+                        const ctx = canvas.getContext('2d');
+                        // ครอปตรงกลางแบบสี่เหลี่ยมจัตุรัส (Center Crop)
+                        const minSide = Math.min(img.width, img.height);
+                        const sx = (img.width - minSide) / 2;
+                        const sy = (img.height - minSide) / 2;
+                        ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+                        resolve(canvas.toDataURL('image/png', 0.92));
+                    };
+                    img.onerror = () => reject(new Error('ไม่สามารถประมวลผลรูปภาพนี้ได้'));
+                    img.src = ev.target.result;
+                };
+                reader.onerror = () => reject(new Error('อ่านไฟล์รูปภาพไม่สำเร็จ'));
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function uploadMediaFile(file, isImageOnly = false, overrideBase64 = null, overrideName = null) {
+            const mode = getBackendMode();
+            const fileName = overrideName || file.name;
+            const mimeType = overrideBase64 ? 'image/png' : (file.type || 'application/octet-stream');
+
+            if (mode === 'local') {
+                if (!overrideBase64 && file.size > 4 * 1024 * 1024) {
+                    throw new Error('โหมดทดสอบจำกัดขนาดไฟล์ไม่เกิน 4MB ค่ะ (บน Google Sheets รองรับสูงสุด 15MB)');
+                }
+                const dataUrl = overrideBase64 || await readFileAsDataURL(file);
+                return {
+                    isDriveFile: false,
+                    fileName,
+                    fileMime: mimeType,
+                    imageUrl: dataUrl,
+                    previewUrl: dataUrl,
+                    fileData: dataUrl
+                };
+            }
+
+            if (!overrideBase64 && file.size > 15 * 1024 * 1024) {
+                throw new Error('ไฟล์มีขนาดใหญ่เกิน 15MB กรุณาย่อขนาดไฟล์ก่อนอัปโหลดนะคะ');
+            }
+
+            showLoader('กำลังอัปโหลดไฟล์เข้า Google Drive...', `กำลังส่งไฟล์ "${fileName}" รอสักครู่ค่ะ`);
+            try {
+                const base64Full = overrideBase64 || await readFileAsDataURL(file);
+                const res = await callGasServer('upload', {
+                    filePayload: { fileName, mimeType, base64Data: base64Full },
+                    user: sessionAdminUser,
+                    pass: sessionAdminPass
+                });
+                if (!res || !res.ok) throw new Error(res?.error || 'อัปโหลดเข้า Google Drive ไม่สำเร็จ');
+                const isImg = (res.mimeType || '').startsWith('image/');
+                return {
+                    isDriveFile: true,
+                    fileId: res.fileId,
+                    fileName: res.fileName,
+                    fileMime: res.mimeType,
+                    imageUrl: res.imageUrl,
+                    previewUrl: res.previewUrl,
+                    fileData: (isImageOnly || isImg) ? res.imageUrl : res.previewUrl
+                };
+            } finally {
+                hideLoader();
+            }
+        }
+
+        /* =========================================================
+           3. ระบบธีมสีอิสระ & ไอคอนเว็บสำหรับหน้าจอมือถือ (Admin Controlled)
+           ========================================================= */
+        function ensureSettingsIntegrity() {
+            const def = createDefaultData().settings;
+            if (!appData.settings) appData.settings = def;
+            if (!appData.settings.theme) appData.settings.theme = def.theme;
+            appData.settings.theme = { ...def.theme, ...appData.settings.theme };
+            if (!appData.settings.typography) appData.settings.typography = def.typography;
+            appData.settings.typography = { ...def.typography, ...appData.settings.typography };
+            if (!Array.isArray(appData.settings.typography.customFonts)) {
+                appData.settings.typography.customFonts = [];
+            }
+        }
+
+        // โหลดฟอนต์ที่แอดมินเพิ่มเอง (ทั้ง Google Fonts และไฟล์ฟอนต์ @font-face) เข้าสู่หน้าเว็บ
+        function injectCustomFontsToDocument(customFonts = []) {
+            const gfontsBox = document.getElementById('dynamic-google-fonts');
+            const styleBox = document.getElementById('custom-fonts-style');
+            if (!gfontsBox || !styleBox) return;
+
+            let linksHtml = '';
+            let cssRules = '';
+
+            customFonts.forEach(cf => {
+                if (!cf || !cf.name) return;
+                if (cf.source === 'google' && cf.url) {
+                    linksHtml += `<link rel="stylesheet" href="${escapeHtml(cf.url)}">`;
+                } else if (cf.source === 'file' && cf.dataUrl) {
+                    const safeName = cf.name.replace(/'/g, "\\'");
+                    cssRules += `
+                        @font-face {
+                            font-family: '${safeName}';
+                            src: url('${cf.dataUrl}');
+                            font-display: swap;
+                        }
+                    `;
+                }
+            });
+
+            gfontsBox.innerHTML = linksHtml;
+            styleBox.textContent = cssRules;
+        }
+
+        // แปลงชื่อฟอนต์เป็น CSS font-family ที่ปลอดภัย
+        function resolveFontFamilyCss(fontId, customFonts = [], fallback = "'Prompt', sans-serif") {
+            const builtin = BUILTIN_FONTS.find(f => f.id === fontId);
+            if (builtin) return builtin.family;
+            const custom = customFonts.find(f => f.name === fontId);
+            if (custom) {
+                const safeName = custom.name.replace(/'/g, "\\'");
+                return `'${safeName}', ${fallback}`;
+            }
+            return fallback;
+        }
+
+        // สร้างรูปไอคอน PNG ชั่วคราวจากอิโมจิ (กรณีแอดมินยังไม่ได้อัปโหลดรูปภาพ) เพื่อให้บันทึกลงหน้าจอได้สวยเหมือนกัน
+        function generateEmojiIconDataUrl(emoji, bgPrimary, bgSecondary) {
+            const canvas = document.createElement('canvas');
+            canvas.width = 512;
+            canvas.height = 512;
+            const ctx = canvas.getContext('2d');
+            const grad = ctx.createLinearGradient(0, 0, 512, 512);
+            grad.addColorStop(0, bgPrimary || '#ec4899');
+            grad.addColorStop(1, bgSecondary || '#f472b6');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, 512, 512);
+            ctx.font = '270px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(emoji || '👩‍🏫', 256, 276);
+            return canvas.toDataURL('image/png');
+        }
+
+        // นำค่าสีธีม ฟอนต์ และไอคอนเว็บไปใช้งานจริงทั้งหน้าเว็บ + อัปเดต Favicon / Apple Touch Icon / PWA Manifest
+        function applySiteSettings(customSettings = null) {
+            ensureSettingsIntegrity();
+            const s = customSettings || appData.settings;
+            const t = s.theme;
+            const typo = s.typography || createDefaultData().settings.typography;
+            const customFonts = Array.isArray(typo.customFonts) ? typo.customFonts : [];
+
+            // 0) โหลดและใช้งานฟอนต์ทั้งแอป (หัวข้อ + เนื้อหา + ขนาดตัวอักษร)
+            injectCustomFontsToDocument(customFonts);
+            const root = document.documentElement;
+            root.style.setProperty('--font-heading', resolveFontFamilyCss(typo.headingFont || 'Mali', customFonts, "'Mali', 'Prompt', cursive"));
+            root.style.setProperty('--font-body', resolveFontFamilyCss(typo.bodyFont || 'Prompt', customFonts, "'Prompt', sans-serif"));
+            root.style.setProperty('--font-scale', String(typo.fontScale || 1));
+
+            // 1) อัปเดตตัวแปร CSS ของสีธีม
+            root.style.setProperty('--theme-primary', t.primary);
+            root.style.setProperty('--theme-secondary', t.secondary);
+            root.style.setProperty('--theme-dark', t.dark);
+            root.style.setProperty('--theme-bg', t.bg);
+            root.style.setProperty('--theme-soft', t.soft);
+            root.style.setProperty('--theme-card', t.card);
+            root.style.setProperty('--theme-border', t.soft);
+
+            // 2) ความโค้งมนของปุ่มและการ์ด
+            const radiusMap = {
+                cute:   { card: '1.75rem', btn: '9999px' },
+                modern: { card: '1.25rem', btn: '0.9rem' },
+                sharp:  { card: '0.6rem',  btn: '0.5rem' }
+            };
+            const rStyle = radiusMap[t.radius] || radiusMap.cute;
+            root.style.setProperty('--theme-radius', rStyle.card);
+            root.style.setProperty('--theme-btn-radius', rStyle.btn);
+
+            // 3) ลวดลายพื้นหลัง
+            document.body.classList.remove('bg-pattern-solid', 'bg-pattern-dots', 'bg-pattern-grid', 'bg-pattern-gradient');
+            document.body.classList.add('bg-pattern-' + (t.pattern || 'dots'));
+
+            // 4) อัปเดตชื่อเว็บ คำอธิบาย และไอคอนในหน้าเว็บ
+            const siteName = s.siteName || 'ครูนุ่นสอนคณิต';
+            const siteSub = s.siteSubtitle || 'เตรียมอนุบาล – ม.6 เรียนสนุก เข้าใจง่าย';
+            const mascot = s.mascotEmoji || '👩‍🏫';
+
+            const docTitle = document.getElementById('doc-title');
+            if (docTitle) docTitle.textContent = `${siteName} - ห้องเรียนคณิตศาสตร์ออนไลน์`;
+            const metaTitle = document.getElementById('meta-app-title');
+            if (metaTitle) metaTitle.setAttribute('content', siteName);
+            const metaTheme = document.getElementById('meta-theme-color');
+            if (metaTheme) metaTheme.setAttribute('content', t.primary);
+
+            const navTitle = document.getElementById('nav-site-title');
+            if (navTitle) navTitle.textContent = siteName;
+            const navSub = document.getElementById('nav-site-subtitle');
+            if (navSub) navSub.textContent = siteSub;
+            const heroTitle = document.getElementById('hero-title');
+            if (heroTitle) heroTitle.innerHTML = `ยินดีต้อนรับสู่<br>${escapeHtml(siteName)} 💖`;
+            const installName = document.getElementById('install-site-name');
+            if (installName) installName.textContent = siteName;
+
+            const iconHtml = s.siteIcon
+                ? `<img src="${s.siteIcon}" referrerpolicy="no-referrer" alt="${escapeHtml(siteName)}" class="w-full h-full object-cover">`
+                : `<span>${escapeHtml(mascot)}</span>`;
+            ['nav-site-icon-box', 'hero-mascot-box', 'install-icon-preview'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.innerHTML = iconHtml;
+            });
+
+            // 5) อัปเดต Favicon, Apple Touch Icon และ PWA Web App Manifest
+            try {
+                const iconUrl = s.siteIcon || generateEmojiIconDataUrl(mascot, t.primary, t.secondary);
+                ['link-favicon', 'link-shortcut-icon', 'link-apple-icon'].forEach(id => {
+                    const linkEl = document.getElementById(id);
+                    if (linkEl) linkEl.href = iconUrl;
+                });
+
+                const manifestObj = {
+                    name: siteName,
+                    short_name: siteName.slice(0, 14),
+                    start_url: '.',
+                    display: 'standalone',
+                    background_color: t.bg,
+                    theme_color: t.primary,
+                    icons: [
+                        { src: iconUrl, sizes: '192x192', type: 'image/png' },
+                        { src: iconUrl, sizes: '512x512', type: 'image/png' }
+                    ]
+                };
+                if (currentManifestBlobUrl) URL.revokeObjectURL(currentManifestBlobUrl);
+                currentManifestBlobUrl = URL.createObjectURL(
+                    new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' })
+                );
+                const manifestEl = document.getElementById('link-manifest');
+                if (manifestEl) manifestEl.href = currentManifestBlobUrl;
+            } catch (e) {
+                console.warn('อัปเดตไอคอน/Manifest ไม่สำเร็จ:', e);
+            }
+        }
+
+        function renderThemePresetsGrid() {
+            const grid = document.getElementById('theme-presets-grid');
+            if (!grid) return;
+            grid.innerHTML = THEME_PRESETS.map(p => `
+                <button type="button" onclick="applyPresetTheme('${p.id}')" class="bg-white hover:scale-[1.02] transition p-2.5 rounded-2xl border-2 border-gray-200 hover:border-theme-primary text-left flex items-center gap-2.5 shadow-xs">
+                    <span class="w-8 h-8 rounded-xl shrink-0 shadow-inner border border-white" style="background: linear-gradient(135deg, ${p.primary}, ${p.secondary});"></span>
+                    <span class="text-xs font-bold text-gray-700 leading-snug">${escapeHtml(p.name)}</span>
+                </button>
+            `).join('');
+        }
+
+        function applyPresetTheme(presetId) {
+            const p = THEME_PRESETS.find(x => x.id === presetId);
+            if (!p) return;
+            document.getElementById('col-primary').value = p.primary;
+            document.getElementById('col-secondary').value = p.secondary;
+            document.getElementById('col-dark').value = p.dark;
+            document.getElementById('col-bg').value = p.bg;
+            document.getElementById('col-soft').value = p.soft;
+            document.getElementById('col-card').value = p.card;
+            livePreviewSettings();
+        }
+
+        // เปิดหน้าต่างตั้งค่าสีธีม ฟอนต์ & ไอคอนเว็บ (เฉพาะแอดมิน)
+        function openSiteSettingsModal() {
+            if (!isAdminLoggedIn) return;
+            ensureSettingsIntegrity();
+            settingsBackup = JSON.parse(JSON.stringify(appData.settings));
+            const s = appData.settings;
+            const t = s.theme;
+            const typo = s.typography;
+
+            tempUploadedIconUrl = s.siteIcon || '';
+            tempMascotEmoji = s.mascotEmoji || '👩‍🏫';
+            tempCustomFonts = JSON.parse(JSON.stringify(typo.customFonts || []));
+
+            document.getElementById('set-site-name').value = s.siteName;
+            document.getElementById('set-site-subtitle').value = s.siteSubtitle;
+            document.getElementById('col-primary').value = t.primary;
+            document.getElementById('col-secondary').value = t.secondary;
+            document.getElementById('col-dark').value = t.dark;
+            document.getElementById('col-bg').value = t.bg;
+            document.getElementById('col-soft').value = t.soft;
+            document.getElementById('col-card').value = t.card;
+            document.getElementById('set-bg-pattern').value = t.pattern || 'dots';
+            document.getElementById('set-radius-style').value = t.radius || 'cute';
+
+            populateFontSelectOptions(typo.headingFont || 'Mali', typo.bodyFont || 'Prompt');
+            document.getElementById('set-font-scale').value = String(typo.fontScale || 1);
+            document.getElementById('custom-gfont-name').value = '';
+            document.getElementById('custom-filefont-name').value = '';
+            renderCustomFontsList();
+
+            renderThemePresetsGrid();
+            updateSettingsPreviewUI();
+            openModal('modal-site-settings');
+        }
+
+        function populateFontSelectOptions(selectedHeading, selectedBody) {
+            const hSel = document.getElementById('set-font-heading');
+            const bSel = document.getElementById('set-font-body');
+            if (!hSel || !bSel) return;
+
+            let optsHtml = '<optgroup label="ฟอนต์ภาษาไทยมาตรฐาน">';
+            BUILTIN_FONTS.forEach(f => {
+                optsHtml += `<option value="${escapeHtml(f.id)}">${escapeHtml(f.label)}</option>`;
+            });
+            optsHtml += '</optgroup>';
+
+            if (tempCustomFonts.length > 0) {
+                optsHtml += '<optgroup label="ฟอนต์ที่ครูนุ่นเพิ่มเอง">';
+                tempCustomFonts.forEach(cf => {
+                    const tag = cf.source === 'google' ? 'Google Font' : 'ไฟล์อัปโหลด';
+                    optsHtml += `<option value="${escapeHtml(cf.name)}">✨ ${escapeHtml(cf.name)} (${tag})</option>`;
+                });
+                optsHtml += '</optgroup>';
+            }
+
+            hSel.innerHTML = optsHtml;
+            bSel.innerHTML = optsHtml;
+            hSel.value = selectedHeading || 'Mali';
+            bSel.value = selectedBody || 'Prompt';
+        }
+
+        function renderCustomFontsList() {
+            const box = document.getElementById('custom-fonts-list');
+            if (!box) return;
+            if (tempCustomFonts.length === 0) {
+                box.innerHTML = `<span class="text-[11px] text-gray-400">ยังไม่มีฟอนต์ที่เพิ่มเอง (สามารถเพิ่มจาก Google Fonts หรืออัปโหลดไฟล์ฟอนต์ด้านบนได้เลยค่ะ)</span>`;
+                return;
+            }
+            box.innerHTML = tempCustomFonts.map((cf, idx) => `
+                <span class="inline-flex items-center gap-1.5 bg-theme-soft text-theme-dark text-xs font-bold px-3 py-1.5 rounded-full border border-theme-primary/20">
+                    <span>${cf.source === 'google' ? '🌐' : '📁'} ${escapeHtml(cf.name)}</span>
+                    <button type="button" onclick="removeCustomFont(${idx})" class="w-4 h-4 rounded-full bg-white/80 text-rose-600 hover:bg-rose-500 hover:text-white flex items-center justify-center text-[10px]" title="ลบฟอนต์นี้">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </span>
+            `).join('');
+        }
+
+        function addCustomGoogleFont() {
+            const input = document.getElementById('custom-gfont-name');
+            const rawVal = (input.value || '').trim();
+            if (!rawVal) {
+                showToast('กรุณาพิมพ์ชื่อฟอนต์จาก Google Fonts ก่อนนะคะ', 'error');
+                return;
+            }
+
+            let fontName = rawVal;
+            let cssUrl = '';
+
+            // รองรับทั้งการพิมพ์ชื่อฟอนต์ตรงๆ เช่น "Pattaya" หรือวางลิงก์ Google Fonts CSS
+            if (rawVal.startsWith('http')) {
+                cssUrl = rawVal;
+                const match = rawVal.match(/family=([^:&]+)/i);
+                fontName = match ? decodeURIComponent(match[1]).replace(/\+/g, ' ') : ('CustomFont_' + Date.now());
+            } else {
+                fontName = rawVal.replace(/\s+/g, ' ').trim();
+                cssUrl = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(fontName).replace(/%20/g, '+')}:wght@300;400;500;600;700&display=swap`;
+            }
+
+            if (tempCustomFonts.some(f => f.name.toLowerCase() === fontName.toLowerCase())) {
+                showToast(`มีฟอนต์ "${fontName}" อยู่ในรายการแล้วค่ะ`, 'info');
+                return;
+            }
+
+            tempCustomFonts.push({ name: fontName, source: 'google', url: cssUrl });
+            input.value = '';
+
+            const curH = document.getElementById('set-font-heading').value;
+            const curB = document.getElementById('set-font-body').value;
+            populateFontSelectOptions(fontName, curB);
+            renderCustomFontsList();
+            livePreviewSettings();
+            showToast(`เพิ่มฟอนต์ "${fontName}" จาก Google Fonts เรียบร้อยแล้วค่ะ ✨`, 'success');
+        }
+
+        async function handleUploadCustomFont(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            try {
+                // จำกัดขนาดไฟล์ฟอนต์ไม่เกิน 450KB เพื่อให้โหลดไวสำหรับนักเรียนทุกคน (แนะนำ .woff2)
+                if (file.size > 450 * 1024) {
+                    showToast('ไฟล์ฟอนต์ควรมีขนาดไม่เกิน 450KB (แนะนำแปลงเป็น .woff2 หรือเพิ่มจาก Google Fonts เพื่อให้เว็บโหลดไวค่ะ)', 'error');
+                    return;
+                }
+                const nameInput = document.getElementById('custom-filefont-name');
+                let fontName = (nameInput.value || '').trim();
+                if (!fontName) {
+                    fontName = file.name.replace(/\.[^/.]+$/, '').replace(/[^a-zA-Z0-9ก-๙\s_-]/g, '') || ('MyFont_' + Date.now());
+                }
+
+                const dataUrl = await readFileAsDataURL(file);
+                tempCustomFonts = tempCustomFonts.filter(f => f.name.toLowerCase() !== fontName.toLowerCase());
+                tempCustomFonts.push({ name: fontName, source: 'file', dataUrl });
+
+                nameInput.value = '';
+                const curB = document.getElementById('set-font-body').value;
+                populateFontSelectOptions(fontName, curB);
+                renderCustomFontsList();
+                livePreviewSettings();
+                showToast(`อัปโหลดฟอนต์ "${fontName}" เรียบร้อยแล้วค่ะ กด "บันทึก" เพื่อใช้งานทั้งแอป ✨`, 'success');
+            } catch (err) {
+                showToast('ไม่สามารถอ่านไฟล์ฟอนต์นี้ได้ค่ะ', 'error');
+            } finally {
+                e.target.value = '';
+            }
+        }
+
+        function removeCustomFont(idx) {
+            const removed = tempCustomFonts[idx];
+            if (!removed) return;
+            tempCustomFonts.splice(idx, 1);
+            let curH = document.getElementById('set-font-heading').value;
+            let curB = document.getElementById('set-font-body').value;
+            if (curH === removed.name) curH = 'Mali';
+            if (curB === removed.name) curB = 'Prompt';
+            populateFontSelectOptions(curH, curB);
+            renderCustomFontsList();
+            livePreviewSettings();
+        }
+
+        function getDraftSettingsFromInputs() {
+            return {
+                siteName: document.getElementById('set-site-name').value.trim() || 'ครูนุ่นสอนคณิต',
+                siteSubtitle: document.getElementById('set-site-subtitle').value.trim() || 'เตรียมอนุบาล – ม.6 เรียนสนุก เข้าใจง่าย',
+                siteIcon: tempUploadedIconUrl,
+                mascotEmoji: tempMascotEmoji,
+                theme: {
+                    primary: document.getElementById('col-primary').value,
+                    secondary: document.getElementById('col-secondary').value,
+                    dark: document.getElementById('col-dark').value,
+                    bg: document.getElementById('col-bg').value,
+                    soft: document.getElementById('col-soft').value,
+                    card: document.getElementById('col-card').value,
+                    pattern: document.getElementById('set-bg-pattern').value,
+                    radius: document.getElementById('set-radius-style').value
+                },
+                typography: {
+                    headingFont: document.getElementById('set-font-heading')?.value || 'Mali',
+                    bodyFont: document.getElementById('set-font-body')?.value || 'Prompt',
+                    fontScale: parseFloat(document.getElementById('set-font-scale')?.value || '1') || 1,
+                    customFonts: tempCustomFonts
+                }
+            };
+        }
+
+        function updateSettingsPreviewUI() {
+            const draft = getDraftSettingsFromInputs();
+            document.getElementById('hex-primary').textContent = draft.theme.primary;
+            document.getElementById('hex-secondary').textContent = draft.theme.secondary;
+            document.getElementById('hex-dark').textContent = draft.theme.dark;
+            document.getElementById('hex-bg').textContent = draft.theme.bg;
+            document.getElementById('hex-soft').textContent = draft.theme.soft;
+            document.getElementById('hex-card').textContent = draft.theme.card;
+
+            document.getElementById('settings-name-preview').textContent = draft.siteName;
+            const iconBox = document.getElementById('settings-icon-preview');
+            iconBox.innerHTML = draft.siteIcon
+                ? `<img src="${draft.siteIcon}" referrerpolicy="no-referrer" alt="ไอคอน" class="w-full h-full object-cover">`
+                : `<span>${escapeHtml(draft.mascotEmoji)}</span>`;
+        }
+
+        function livePreviewSettings() {
+            const draft = getDraftSettingsFromInputs();
+            updateSettingsPreviewUI();
+            applySiteSettings(draft);
+        }
+
+        async function handleSiteIconUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            try {
+                // ครอปและย่อเป็น 512x512 PNG จัตุรัสสวยๆ ก่อนอัปโหลด
+                const squarePngBase64 = await resizeSquareIconToDataUrl(file, 512);
+                const uploaded = await uploadMediaFile(file, true, squarePngBase64, 'site_icon_' + Date.now() + '.png');
+                tempUploadedIconUrl = uploaded.imageUrl;
+                livePreviewSettings();
+                showToast('อัปโหลดรูปไอคอนเว็บเรียบร้อย! กด "บันทึก" เพื่อยืนยันค่ะ 🖼️', 'success');
+            } catch (err) {
+                showToast(err.message || 'อัปโหลดรูปไอคอนไม่สำเร็จ', 'error');
+            } finally {
+                e.target.value = '';
+            }
+        }
+
+        function clearSiteIcon() {
+            tempUploadedIconUrl = '';
+            livePreviewSettings();
+        }
+
+        function selectMascotEmoji(emoji) {
+            tempUploadedIconUrl = '';
+            tempMascotEmoji = emoji;
+            livePreviewSettings();
+        }
+
+        function resetThemeToDefault() {
+            const defSettings = createDefaultData().settings;
+            const def = defSettings.theme;
+            document.getElementById('col-primary').value = def.primary;
+            document.getElementById('col-secondary').value = def.secondary;
+            document.getElementById('col-dark').value = def.dark;
+            document.getElementById('col-bg').value = def.bg;
+            document.getElementById('col-soft').value = def.soft;
+            document.getElementById('col-card').value = def.card;
+            document.getElementById('set-bg-pattern').value = def.pattern;
+            document.getElementById('set-radius-style').value = def.radius;
+            populateFontSelectOptions(defSettings.typography.headingFont, defSettings.typography.bodyFont);
+            document.getElementById('set-font-scale').value = String(defSettings.typography.fontScale);
+            livePreviewSettings();
+        }
+
+        function cancelSiteSettings() {
+            if (settingsBackup) {
+                appData.settings = settingsBackup;
+                applySiteSettings();
+            }
+            closeModal('modal-site-settings');
+        }
+
+        function saveSiteSettings() {
+            appData.settings = getDraftSettingsFromInputs();
+            applySiteSettings();
+            saveAppData();
+            closeModal('modal-site-settings');
+            showToast('บันทึกสีธีมและไอคอนเว็บเรียบร้อยแล้วค่ะ 🎨✨', 'success');
+        }
+
+        // รองรับปุ่มติดตั้ง PWA บน Chrome / Android / Edge
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPwaPrompt = e;
+            document.getElementById('pwa-install-btn-wrap').classList.remove('hidden');
+        });
+
+        function openInstallAppModal() {
+            openModal('modal-install-app');
+        }
+
+        async function triggerPwaInstall() {
+            if (!deferredPwaPrompt) return;
+            deferredPwaPrompt.prompt();
+            await deferredPwaPrompt.userChoice;
+            deferredPwaPrompt = null;
+            document.getElementById('pwa-install-btn-wrap').classList.add('hidden');
+            closeModal('modal-install-app');
+        }
+
+        /* =========================================================
+           4. ระบบแอดมิน (Login / Preview Mode / Protection)
+           ========================================================= */
+        function openLoginModal() {
+            document.getElementById('login-user').value = '';
+            document.getElementById('login-pass').value = '';
+            document.getElementById('login-error').classList.add('hidden');
+            openModal('modal-login');
+        }
+
+        async function handleAdminLogin(e) {
+            e.preventDefault();
+            const user = document.getElementById('login-user').value.trim();
+            const pass = document.getElementById('login-pass').value.trim();
+            const errEl = document.getElementById('login-error');
+
+            let isValid = (user === ADMIN_USER && pass === ADMIN_PASS);
+
+            if (getBackendMode() !== 'local') {
+                try {
+                    showLoader('กำลังตรวจสอบสิทธิ์ครูนุ่น...', 'เชื่อมต่อกับเซิร์ฟเวอร์ Google Apps Script');
+                    const res = await callGasServer('login', { user, pass });
+                    isValid = Boolean(res && res.ok);
+                } catch (err) {
+                    console.warn('ใช้การตรวจสอบสำรอง:', err);
+                } finally {
+                    hideLoader();
+                }
+            }
+
+            if (isValid) {
+                isAdminLoggedIn = true;
+                isPreviewAsViewer = false;
+                sessionAdminUser = user;
+                sessionAdminPass = pass;
+                closeModal('modal-login');
+                updateAdminUI();
+                updateCloudStatusBadge();
+                showToast('ยินดีต้อนรับค่ะครูนุ่น! เปิดโหมดจัดการแอดมินแล้ว 👑', 'success');
+            } else {
+                errEl.textContent = 'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้งนะคะ';
+                errEl.classList.remove('hidden');
+            }
+        }
+
+        function logoutAdmin() {
+            isAdminLoggedIn = false;
+            isPreviewAsViewer = false;
+            sessionAdminUser = '';
+            sessionAdminPass = '';
+            updateAdminUI();
+            showToast('ออกจากระบบแอดมินเรียบร้อยแล้วค่ะ', 'info');
+        }
+
+        function togglePreviewAsViewer() {
+            isPreviewAsViewer = !isPreviewAsViewer;
+            updateAdminUI();
+            showToast(isPreviewAsViewer ? 'กำลังแสดงมุมมองผู้ชม (นักเรียน) 👁️' : 'กลับมาโหมดจัดการแอดมินแล้ว 👑', 'info');
+        }
+
+        function updateAdminUI() {
+            const toolbar = document.getElementById('admin-toolbar');
+            const btnLogin = document.getElementById('btn-admin-login');
+            const btnPreview = document.getElementById('btn-toggle-preview');
+
+            if (isAdminLoggedIn) {
+                toolbar.classList.remove('hidden');
+                btnLogin.classList.add('hidden');
+                btnPreview.innerHTML = isPreviewAsViewer
+                    ? '<i class="fa-solid fa-crown mr-1"></i>กลับโหมดแอดมิน'
+                    : '<i class="fa-solid fa-eye mr-1"></i>ดูมุมมองผู้ชม';
+            } else {
+                toolbar.classList.add('hidden');
+                btnLogin.classList.remove('hidden');
+            }
+
+            // ป้องกันการคัดลอกเมื่อเป็นผู้ชม (ปลดล็อกให้แอดมินพิมพ์/จัดการได้สะดวก)
+            document.body.classList.toggle('viewer-protected', !isAdminMode());
+
+            // แสดง/ซ่อนปุ่มเพิ่มข้อมูลของแอดมิน
+            document.getElementById('btn-add-level').classList.toggle('hidden', !isAdminMode());
+            document.getElementById('grade-admin-actions').classList.toggle('hidden', !isAdminMode());
+            document.getElementById('chapter-admin-actions').classList.toggle('hidden', !isAdminMode());
+            document.getElementById('chapter-admin-quick-add').classList.toggle('hidden', !isAdminMode());
+
+            refreshActiveView();
+        }
+
+        // ป้องกันการคลิกขวา และคีย์ลัดบันทึก/คัดลอกสำหรับผู้ชม
+        document.addEventListener('contextmenu', (e) => {
+            if (!isAdminMode()) e.preventDefault();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (!isAdminMode() && (e.ctrlKey || e.metaKey)) {
+                const k = e.key.toLowerCase();
+                if (['s', 'p', 'u', 'c'].includes(k)) {
+                    e.preventDefault();
+                    showToast('สงวนสิทธิ์สำหรับดูออนไลน์เท่านั้น ไม่สามารถคัดลอกหรือบันทึกได้ค่ะ 🛡️', 'info');
+                }
+            }
+        });
+
+        /* =========================================================
+           5. การนำทาง (Navigation)
+           ========================================================= */
+        function navigate(viewId) {
+            document.querySelectorAll('.page-view').forEach(v => v.classList.remove('active'));
+            const target = document.getElementById(viewId);
+            if (target) target.classList.add('active');
+
+            // อัปเดตไฮไลต์เมนู Desktop & Mobile
+            document.querySelectorAll('.nav-pill').forEach(btn => {
+                const active = btn.dataset.nav === viewId || (btn.dataset.nav === 'view-levels' && (viewId === 'view-grade' || viewId === 'view-chapter'));
+                btn.classList.toggle('bg-white', active);
+                btn.classList.toggle('shadow-sm', active);
+                btn.classList.toggle('text-theme-primary', active);
+            });
+            document.querySelectorAll('.mnav-btn').forEach(btn => {
+                const active = btn.dataset.mnav === viewId || (btn.dataset.mnav === 'view-levels' && (viewId === 'view-grade' || viewId === 'view-chapter'));
+                btn.classList.toggle('bg-theme-soft', active);
+                btn.classList.toggle('text-theme-primary', active);
+                btn.classList.toggle('text-gray-500', !active);
+            });
+
+            if (viewId === 'view-levels') renderLevels();
+            if (viewId === 'view-vault') renderVault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function refreshActiveView() {
+            const activeView = document.querySelector('.page-view.active')?.id;
+            if (activeView === 'view-levels') renderLevels();
+            if (activeView === 'view-grade') renderGradePage();
+            if (activeView === 'view-chapter') renderChapterPage();
+            if (activeView === 'view-vault') renderVault();
+        }
+
+        /* =========================================================
+           6. หน้าเลือกระดับชั้น (Levels)
+           ========================================================= */
+        function filterLevelGroup(group) {
+            currentLevelGroup = group;
+            document.querySelectorAll('.group-filter-btn').forEach(btn => {
+                const active = btn.dataset.group === group;
+                btn.className = active
+                    ? 'group-filter-btn theme-btn px-4 py-2 text-sm font-bold bg-theme-primary text-white shrink-0'
+                    : 'group-filter-btn theme-btn px-4 py-2 text-sm font-bold bg-white text-theme-dark border border-theme-soft shrink-0';
+            });
+            renderLevels();
+        }
+
+        function renderLevels() {
+            const container = document.getElementById('levels-container');
+            const groups = ['อนุบาล', 'ประถมศึกษา', 'มัธยมต้น', 'มัธยมปลาย'];
+            const visibleGroups = currentLevelGroup === 'all' ? groups : [currentLevelGroup];
+
+            let html = '';
+            visibleGroups.forEach(g => {
+                const items = appData.levels.filter(lv => lv.group === g && (isAdminMode() || lv.isOpen));
+                if (items.length === 0) return;
+
+                html += `
+                    <div class="space-y-4">
+                        <h3 class="text-lg sm:text-xl font-bold text-theme-dark flex items-center gap-2.5 thai-safe">
+                            <span class="w-2.5 h-7 rounded-full bg-theme-primary inline-block shrink-0"></span>
+                            <span>ระดับ${escapeHtml(g)}</span>
+                        </h3>
+                        <div class="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
+                            ${items.map(lv => {
+                                const openChCount = (lv.chapters || []).filter(c => isAdminMode() || c.isOpen).length;
+                                return `
+                                    <div class="theme-card theme-card-hover overflow-hidden flex flex-col justify-between ${!lv.isOpen ? 'opacity-60 grayscale-[35%]' : ''}">
+                                        <div onclick="openGrade('${lv.id}')" class="cursor-pointer flex-1 flex flex-col">
+                                            <div class="h-32 sm:h-36 bg-theme-soft/80 relative overflow-hidden flex items-center justify-center">
+                                                ${lv.coverImage
+                                                    ? `<img src="${lv.coverImage}" loading="lazy" referrerpolicy="no-referrer" alt="${escapeHtml(lv.name)}" class="w-full h-full object-cover">`
+                                                    : `<span class="text-5xl sm:text-6xl drop-shadow-xs">${escapeHtml(lv.emoji || '📚')}</span>`
+                                                }
+                                                ${!lv.isOpen ? `<span class="absolute top-2.5 right-2.5 bg-gray-900/80 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">ซ่อนอยู่</span>` : ''}
+                                            </div>
+                                            <div class="p-4 space-y-1.5 flex-1">
+                                                <h4 class="font-bold text-theme-dark text-base thai-safe">${escapeHtml(lv.name)}</h4>
+                                                <p class="text-xs text-gray-500 flex items-center gap-1.5">
+                                                    <i class="fa-solid fa-book-open text-theme-primary text-[11px]"></i>
+                                                    <span>${openChCount} บทเรียน</span>
+                                                </p>
+                                            </div>
+                                        </div>
+                                        ${isAdminMode() ? `
+                                            <div class="px-3 py-2.5 bg-gray-50 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2">
+                                                <button onclick="openEditLevelImageModal('${lv.id}')" class="text-[11px] font-bold bg-theme-soft text-theme-dark hover:opacity-85 px-2.5 py-1.5 rounded-full transition flex items-center gap-1" title="อัปโหลดรูปภาพประจำระดับชั้นนี้">
+                                                    <i class="fa-solid fa-image text-theme-primary"></i> รูปปก
+                                                </button>
+                                                <div class="flex items-center gap-1.5">
+                                                    <span class="text-[11px] font-bold ${lv.isOpen ? 'text-emerald-600' : 'text-gray-400'}">${lv.isOpen ? 'เปิด' : 'ปิด'}</span>
+                                                    <label class="toggle-switch" title="เปิด-ปิดระดับชั้นนี้">
+                                                        <input type="checkbox" ${lv.isOpen ? 'checked' : ''} onchange="toggleLevelOpen('${lv.id}', this.checked)">
+                                                        <span class="toggle-slider"></span>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        ` : ''}
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html || `<div class="theme-card p-10 text-center text-gray-400">ยังไม่มีระดับชั้นที่เปิดแสดงในหมวดนี้ค่ะ</div>`;
+        }
+
+        function toggleLevelOpen(levelId, isOpen) {
+            const lv = appData.levels.find(l => l.id === levelId);
+            if (!lv) return;
+            lv.isOpen = isOpen;
+            saveAppData();
+            renderLevels();
+            showToast(`${isOpen ? 'เปิดแสดง' : 'ปิดซ่อน'}ระดับชั้น "${lv.name}" แล้วค่ะ`, 'info');
+        }
+
+        function openAddLevelModal() {
+            document.getElementById('new-level-name').value = '';
+            document.getElementById('new-level-emoji').value = '🌟';
+            document.getElementById('new-level-img').value = '';
+            openModal('modal-add-level');
+        }
+
+        async function handleAddLevel(e) {
+            e.preventDefault();
+            const group = document.getElementById('new-level-group').value;
+            const name = document.getElementById('new-level-name').value.trim();
+            const emoji = document.getElementById('new-level-emoji').value.trim() || '🌟';
+            const imgFile = document.getElementById('new-level-img').files[0];
+
+            let coverImage = '';
+            if (imgFile) {
+                try {
+                    const uploaded = await uploadMediaFile(imgFile, true);
+                    coverImage = uploaded.imageUrl;
+                } catch (err) {
+                    showToast(err.message || 'อัปโหลดรูปภาพไม่สำเร็จ', 'error');
+                    return;
+                }
+            }
+
+            appData.levels.push({
+                id: 'lv_' + Date.now(),
+                group, name, emoji, coverImage,
+                isOpen: true,
+                chapters: []
+            });
+            saveAppData();
+            closeModal('modal-add-level');
+            renderLevels();
+            showToast(`เพิ่มระดับชั้น "${name}" เรียบร้อยแล้วค่ะ 🎉`, 'success');
+        }
+
+        /* =========================================================
+           7. หน้าระดับชั้น & บทเรียนแยกเทอม 1 / เทอม 2
+           ========================================================= */
+        function openGrade(levelId) {
+            const lv = appData.levels.find(l => l.id === levelId);
+            if (!lv || (!isAdminMode() && !lv.isOpen)) return;
+            currentLevelId = levelId;
+            navigate('view-grade');
+            renderGradePage();
+        }
+
+        function selectTerm(term) {
+            currentTerm = term;
+            renderGradePage();
+        }
+
+        function renderGradePage() {
+            const lv = appData.levels.find(l => l.id === currentLevelId);
+            if (!lv) return;
+
+            const banner = document.getElementById('grade-cover-banner');
+            const plain = document.getElementById('grade-header-plain');
+
+            if (lv.coverImage) {
+                banner.classList.remove('hidden');
+                plain.classList.add('hidden');
+                document.getElementById('grade-cover-img').src = lv.coverImage;
+                document.getElementById('grade-banner-badge').textContent = 'ระดับ' + lv.group;
+                document.getElementById('grade-banner-title').textContent = lv.name;
+            } else {
+                banner.classList.add('hidden');
+                plain.classList.remove('hidden');
+                document.getElementById('grade-emoji').textContent = lv.emoji || '📚';
+                document.getElementById('grade-group-label').textContent = 'ระดับ' + lv.group;
+                document.getElementById('grade-title').textContent = lv.name;
+            }
+
+            // อัปเดตสไตล์ปุ่มเทอม 1 / เทอม 2
+            const t1 = document.getElementById('tab-term-1');
+            const t2 = document.getElementById('tab-term-2');
+            t1.className = currentTerm === '1'
+                ? 'flex-1 py-2.5 rounded-full text-sm font-bold transition bg-theme-gradient text-white shadow-md'
+                : 'flex-1 py-2.5 rounded-full text-sm font-bold transition text-theme-dark hover:bg-theme-soft/60';
+            t2.className = currentTerm === '2'
+                ? 'flex-1 py-2.5 rounded-full text-sm font-bold transition bg-theme-gradient text-white shadow-md'
+                : 'flex-1 py-2.5 rounded-full text-sm font-bold transition text-theme-dark hover:bg-theme-soft/60';
+
+            const qChapter = (document.getElementById('grade-chapter-search')?.value || '').trim().toLowerCase();
+            const chapters = (lv.chapters || []).filter(ch => {
+                const matchTerm = String(ch.term) === String(currentTerm);
+                const matchOpen = isAdminMode() || ch.isOpen;
+                const matchQuery = !qChapter || `${ch.title} ${ch.desc || ''}`.toLowerCase().includes(qChapter);
+                return matchTerm && matchOpen && matchQuery;
+            });
+            const grid = document.getElementById('chapters-grid');
+
+            if (chapters.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full theme-card p-10 text-center space-y-3">
+                        <div class="text-5xl">📖</div>
+                        <p class="font-bold text-theme-dark text-base thai-safe">ยังไม่มีบทเรียนในภาคเรียนที่ ${currentTerm} ค่ะ</p>
+                        ${isAdminMode() ? `
+                            <button onclick="openChapterModal()" class="theme-btn bg-theme-gradient text-white px-5 py-2.5 text-sm font-bold shadow-md hover:opacity-95 inline-flex items-center gap-2">
+                                <i class="fa-solid fa-plus"></i> เพิ่มบทเรียนแรกในเทอม ${currentTerm}
+                            </button>
+                        ` : `<p class="text-xs text-gray-400">รอครูนุ่นอัปเดตบทเรียนเร็วๆ นี้นะคะ 💖</p>`}
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = chapters.map(ch => {
+                const visibleFilesCount = (ch.files || []).filter(f => isAdminMode() || f.isOpen).length;
+                return `
+                    <div class="theme-card theme-card-hover overflow-hidden flex flex-col justify-between ${!ch.isOpen ? 'opacity-60 grayscale-[35%]' : ''}">
+                        <div onclick="openChapter('${ch.id}')" class="cursor-pointer flex-1 flex flex-col">
+                            <div class="h-40 bg-theme-soft/75 relative overflow-hidden flex items-center justify-center">
+                                ${ch.coverImage
+                                    ? `<img src="${ch.coverImage}" loading="lazy" referrerpolicy="no-referrer" alt="${escapeHtml(ch.title)}" class="w-full h-full object-cover">`
+                                    : `<span class="text-6xl drop-shadow-xs">📘</span>`
+                                }
+                                <span class="absolute top-3 left-3 bg-white/95 text-theme-dark text-[11px] font-bold px-3 py-1 rounded-full shadow-sm">
+                                    📎 ${visibleFilesCount} สื่อการสอน
+                                </span>
+                                ${!ch.isOpen ? `<span class="absolute top-3 right-3 bg-gray-900/80 text-white text-[10px] font-bold px-2.5 py-1 rounded-full">ซ่อนอยู่</span>` : ''}
+                            </div>
+                            <div class="p-4 sm:p-5 space-y-1.5 flex-1">
+                                <h3 class="font-bold text-theme-dark text-base sm:text-lg thai-clamp-2">${escapeHtml(ch.title)}</h3>
+                                <p class="text-xs sm:text-sm text-gray-500 thai-clamp-2">${escapeHtml(ch.desc || 'คลิกเพื่อดูแผนการสอน ใบความรู้ แบบฝึกหัด ข้อสอบ และเกมคณิตศาสตร์')}</p>
+                            </div>
+                        </div>
+                        ${isAdminMode() ? `
+                            <div class="px-4 py-2.5 bg-gray-50 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex items-center gap-1.5">
+                                    <button onclick="openChapterModal('${ch.id}')" class="px-2.5 h-8 rounded-full bg-amber-100 text-amber-800 hover:bg-amber-200 flex items-center justify-center gap-1 text-[11px] font-bold" title="แก้ไขบทเรียนและรูปปก">
+                                        <i class="fa-solid fa-pen"></i> แก้ไข/รูป
+                                    </button>
+                                    <button onclick="confirmDeleteChapter('${ch.id}')" class="w-8 h-8 rounded-full bg-rose-100 text-rose-600 hover:bg-rose-200 flex items-center justify-center text-xs" title="ลบบทเรียน">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-[11px] font-bold ${ch.isOpen ? 'text-emerald-600' : 'text-gray-400'}">${ch.isOpen ? 'เปิดแสดง' : 'ปิดซ่อน'}</span>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" ${ch.isOpen ? 'checked' : ''} onchange="toggleChapterOpen('${ch.id}', this.checked)">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // แสดงพรีวิวรูปภาพทันทีที่เลือกไฟล์ก่อนกดบันทึก
+        function previewImageInput(event, previewBoxId) {
+            const file = event.target.files[0];
+            const box = document.getElementById(previewBoxId);
+            if (!file || !box) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                box.innerHTML = `<img src="${ev.target.result}" alt="พรีวิวรูปภาพ" class="w-full h-full object-cover">`;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function openEditLevelImageModal(targetLevelId = null) {
+            const levelId = targetLevelId || currentLevelId;
+            const lv = appData.levels.find(l => l.id === levelId);
+            if (!lv) return;
+            document.getElementById('edit-level-img-id').value = levelId;
+            document.getElementById('edit-level-img-name').textContent = 'ระดับชั้น: ' + lv.name;
+            document.getElementById('edit-level-img-input').value = '';
+            const previewBox = document.getElementById('edit-level-img-preview-box');
+            previewBox.innerHTML = lv.coverImage
+                ? `<img src="${lv.coverImage}" referrerpolicy="no-referrer" alt="${escapeHtml(lv.name)}" class="w-full h-full object-cover">`
+                : `<span class="text-4xl">${escapeHtml(lv.emoji || '📚')}</span>`;
+            openModal('modal-edit-level-img');
+        }
+
+        async function handleUpdateLevelImage(e) {
+            e.preventDefault();
+            const targetId = document.getElementById('edit-level-img-id').value || currentLevelId;
+            const lv = appData.levels.find(l => l.id === targetId);
+            const file = document.getElementById('edit-level-img-input').files[0];
+            if (!lv || !file) return;
+            try {
+                const uploaded = await uploadMediaFile(file, true);
+                lv.coverImage = uploaded.imageUrl;
+                saveAppData();
+                closeModal('modal-edit-level-img');
+                refreshActiveView();
+                showToast(`อัปเดตรูปภาพระดับชั้น "${lv.name}" เรียบร้อยแล้วค่ะ 🖼️`, 'success');
+            } catch (err) {
+                showToast(err.message || 'อัปโหลดรูปภาพไม่สำเร็จ', 'error');
+            }
+        }
+
+        function openChapterModal(editId = '') {
+            const lv = appData.levels.find(l => l.id === currentLevelId);
+            if (!lv) return;
+            document.getElementById('chapter-edit-id').value = editId;
+            document.getElementById('chapter-img-input').value = '';
+            const previewBox = document.getElementById('chapter-img-preview-box');
+
+            if (editId) {
+                const ch = lv.chapters.find(c => c.id === editId);
+                if (!ch) return;
+                document.getElementById('modal-chapter-title').textContent = '✏️ แก้ไขบทเรียน & รูปปก';
+                document.getElementById('chapter-term-input').value = ch.term;
+                document.getElementById('chapter-title-input').value = ch.title;
+                document.getElementById('chapter-desc-input').value = ch.desc || '';
+                document.getElementById('chapter-open-input').checked = ch.isOpen;
+                previewBox.innerHTML = ch.coverImage
+                    ? `<img src="${ch.coverImage}" referrerpolicy="no-referrer" alt="${escapeHtml(ch.title)}" class="w-full h-full object-cover">`
+                    : `<span class="text-gray-400 text-xs">ยังไม่มีรูปปกบทเรียน</span>`;
+            } else {
+                document.getElementById('modal-chapter-title').textContent = '📘 เพิ่มหัวข้อบทเรียน';
+                document.getElementById('chapter-term-input').value = currentTerm;
+                document.getElementById('chapter-title-input').value = '';
+                document.getElementById('chapter-desc-input').value = '';
+                document.getElementById('chapter-open-input').checked = true;
+                previewBox.innerHTML = `<span class="text-gray-400 text-xs">ยังไม่มีรูปปกบทเรียน</span>`;
+            }
+            openModal('modal-chapter');
+        }
+
+        async function handleSaveChapter(e) {
+            e.preventDefault();
+            const lv = appData.levels.find(l => l.id === currentLevelId);
+            if (!lv) return;
+
+            const editId = document.getElementById('chapter-edit-id').value;
+            const term = document.getElementById('chapter-term-input').value;
+            const title = document.getElementById('chapter-title-input').value.trim();
+            const desc = document.getElementById('chapter-desc-input').value.trim();
+            const isOpen = document.getElementById('chapter-open-input').checked;
+            const imgFile = document.getElementById('chapter-img-input').files[0];
+
+            let newCover = '';
+            if (imgFile) {
+                try {
+                    const uploaded = await uploadMediaFile(imgFile, true);
+                    newCover = uploaded.imageUrl;
+                } catch (err) {
+                    showToast(err.message || 'อัปโหลดรูปภาพไม่สำเร็จ', 'error');
+                    return;
+                }
+            }
+
+            if (editId) {
+                const ch = lv.chapters.find(c => c.id === editId);
+                if (ch) {
+                    ch.term = term;
+                    ch.title = title;
+                    ch.desc = desc;
+                    ch.isOpen = isOpen;
+                    if (newCover) ch.coverImage = newCover;
+                }
+            } else {
+                lv.chapters.push({
+                    id: 'ch_' + Date.now(),
+                    term, title, desc,
+                    coverImage: newCover,
+                    isOpen,
+                    files: []
+                });
+            }
+
+            currentTerm = term;
+            saveAppData();
+            closeModal('modal-chapter');
+            refreshActiveView();
+            showToast('บันทึกข้อมูลบทเรียนเรียบร้อยแล้วค่ะ 📘', 'success');
+        }
+
+        function toggleChapterOpen(chapterId, isOpen) {
+            const lv = appData.levels.find(l => l.id === currentLevelId);
+            const ch = lv?.chapters.find(c => c.id === chapterId);
+            if (!ch) return;
+            ch.isOpen = isOpen;
+            saveAppData();
+            renderGradePage();
+            showToast(`${isOpen ? 'เปิดแสดง' : 'ปิดซ่อน'}บทเรียน "${ch.title}" แล้วค่ะ`, 'info');
+        }
+
+        function confirmDeleteChapter(chapterId) {
+            showConfirm('ลบบทเรียนนี้ใช่ไหมคะ?', 'ไฟล์สื่อการสอนทั้งหมดภายในบทเรียนนี้จะถูกลบออกด้วยค่ะ', () => {
+                const lv = appData.levels.find(l => l.id === currentLevelId);
+                if (!lv) return;
+                lv.chapters = lv.chapters.filter(c => c.id !== chapterId);
+                saveAppData();
+                renderGradePage();
+                showToast('ลบบทเรียนเรียบร้อยแล้วค่ะ', 'info');
+            });
+        }
+
+        /* =========================================================
+           10. หน้าคลังสื่อรวม (Vault - รองรับข้อมูลจำนวนมากพร้อมระบบแบ่งหน้า)
+           ========================================================= */
+        function resetVaultPaginationAndRender() {
+            vaultVisibleLimit = VAULT_PAGE_SIZE;
+            renderVault();
+        }
+
+        function loadMoreVaultItems() {
+            vaultVisibleLimit += VAULT_PAGE_SIZE;
+            renderVault();
+        }
+
+        function syncVaultLevelFilterOptions() {
+            const sel = document.getElementById('vault-level-filter');
+            if (!sel) return;
+            const currentVal = sel.value || 'all';
+            const visibleLevels = appData.levels.filter(lv => isAdminMode() || lv.isOpen);
+            sel.innerHTML = '<option value="all">ทุกระดับชั้น</option>' +
+                visibleLevels.map(lv => `<option value="${escapeHtml(lv.id)}">${escapeHtml(lv.name)}</option>`).join('');
+            sel.value = visibleLevels.some(lv => lv.id === currentVal) ? currentVal : 'all';
+        }
+
+        function renderVault() {
+            syncVaultLevelFilterOptions();
+            const q = (document.getElementById('vault-search')?.value || '').trim().toLowerCase();
+            const typeFilter = document.getElementById('vault-type-filter')?.value || 'all';
+            const levelFilter = document.getElementById('vault-level-filter')?.value || 'all';
+            const results = [];
+
+            appData.levels.forEach(lv => {
+                if (!isAdminMode() && !lv.isOpen) return;
+                if (levelFilter !== 'all' && lv.id !== levelFilter) return;
+                (lv.chapters || []).forEach(ch => {
+                    if (!isAdminMode() && !ch.isOpen) return;
+                    (ch.files || []).forEach(f => {
+                        if (!isAdminMode() && !f.isOpen) return;
+                        if (typeFilter !== 'all' && f.type !== typeFilter) return;
+                        const text = `${lv.name} ${ch.title} ${f.title} ${f.note || ''}`.toLowerCase();
+                        if (q && !text.includes(q)) return;
+                        results.push({ lv, ch, f });
+                    });
+                });
+            });
+
+            const countLabel = document.getElementById('vault-count-label');
+            if (countLabel) {
+                countLabel.textContent = `พบสื่อการสอนทั้งหมด ${results.length.toLocaleString()} รายการ`;
+            }
+
+            const list = document.getElementById('vault-list');
+            const loadMoreWrap = document.getElementById('vault-load-more-wrap');
+
+            if (results.length === 0) {
+                list.innerHTML = `<div class="col-span-full theme-card p-10 text-center text-gray-400">ไม่พบสื่อการสอนที่ตรงกับการค้นหาค่ะ</div>`;
+                if (loadMoreWrap) loadMoreWrap.classList.add('hidden');
+                return;
+            }
+
+            // แสดงผลทีละชุด (24 รายการ/ครั้ง) เพื่อไม่ให้หน้าเว็บหน่วงแม้มีไฟล์เป็นพันรายการ
+            const sliced = results.slice(0, vaultVisibleLimit);
+            list.innerHTML = sliced.map(({ lv, ch, f }) => {
+                const meta = FILE_TYPE_META[f.type] || FILE_TYPE_META.knowledge;
+                return `
+                    <div class="theme-card theme-card-hover p-4 flex flex-col justify-between gap-3">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${meta.color}">${meta.icon} ${meta.label}</span>
+                                <span class="text-[11px] font-bold text-theme-primary">${escapeHtml(lv.name)} • เทอม ${ch.term}</span>
+                            </div>
+                            <h4 class="font-bold text-theme-dark text-sm sm:text-base thai-clamp-2">${escapeHtml(f.title)}</h4>
+                            <p class="text-xs text-gray-400 truncate">บทเรียน: ${escapeHtml(ch.title)}</p>
+                        </div>
+                        <button onclick="openProtectedViewer('${lv.id}', '${ch.id}', '${f.id}')" class="w-full theme-btn bg-theme-soft hover:bg-theme-primary hover:text-white text-theme-dark font-bold py-2 text-xs transition">
+                            ${f.type === 'game' ? '🎮 เปิดเล่นเกม' : '👁️ เปิดดูออนไลน์'}
+                        </button>
+                    </div>
+                `;
+            }).join('');
+
+            const remaining = results.length - sliced.length;
+            if (loadMoreWrap) {
+                if (remaining > 0) {
+                    loadMoreWrap.classList.remove('hidden');
+                    document.getElementById('vault-remaining-count').textContent = remaining.toLocaleString();
+                } else {
+                    loadMoreWrap.classList.add('hidden');
+                }
+            }
+        }
+
+        /* =========================================================
+           8. หน้าบทเรียน (แยกไฟล์ 5 หมวดหมู่ + สวิตช์เปิด-ปิด)
+           ========================================================= */
+        function openChapter(chapterId) {
+            const lv = appData.levels.find(l => l.id === currentLevelId);
+            const ch = lv?.chapters.find(c => c.id === chapterId);
+            if (!lv || !ch || (!isAdminMode() && !ch.isOpen)) return;
+            currentChapterId = chapterId;
+            currentFileTypeFilter = 'all';
+            document.querySelectorAll('.ftype-btn').forEach(btn => {
+                const active = btn.dataset.ftype === 'all';
+                btn.className = active
+                    ? 'ftype-btn theme-btn px-4 py-2 text-sm font-bold bg-theme-primary text-white shrink-0'
+                    : 'ftype-btn theme-btn px-4 py-2 text-sm font-bold bg-white text-theme-dark border border-theme-soft shrink-0';
+            });
+            navigate('view-chapter');
+            renderChapterPage();
+        }
+
+        function filterFileType(ftype) {
+            currentFileTypeFilter = ftype;
+            document.querySelectorAll('.ftype-btn').forEach(btn => {
+                const active = btn.dataset.ftype === ftype;
+                btn.className = active
+                    ? 'ftype-btn theme-btn px-4 py-2 text-sm font-bold bg-theme-primary text-white shrink-0'
+                    : 'ftype-btn theme-btn px-4 py-2 text-sm font-bold bg-white text-theme-dark border border-theme-soft shrink-0';
+            });
+            renderChapterPage();
+        }
+
+        function renderChapterPage() {
+            const lv = appData.levels.find(l => l.id === currentLevelId);
+            const ch = lv?.chapters.find(c => c.id === currentChapterId);
+            if (!lv || !ch) return;
+
+            document.getElementById('chapter-grade-badge').textContent = lv.name;
+            document.getElementById('chapter-term-badge').textContent = 'เทอม ' + ch.term;
+            document.getElementById('chapter-title').textContent = ch.title;
+            document.getElementById('chapter-desc').textContent = ch.desc || '';
+
+            const coverBox = document.getElementById('chapter-cover-box');
+            coverBox.innerHTML = ch.coverImage
+                ? `<img src="${ch.coverImage}" referrerpolicy="no-referrer" alt="${escapeHtml(ch.title)}" class="w-full h-full object-cover">`
+                : `<span class="text-6xl">📚</span>`;
+
+            const files = (ch.files || []).filter(f => {
+                const okOpen = isAdminMode() || f.isOpen;
+                const okType = currentFileTypeFilter === 'all' || f.type === currentFileTypeFilter;
+                return okOpen && okType;
+            });
+
+            const list = document.getElementById('chapter-files-list');
+            if (files.length === 0) {
+                list.innerHTML = `
+                    <div class="col-span-full theme-card p-10 text-center space-y-2">
+                        <div class="text-5xl">📂</div>
+                        <p class="font-bold text-theme-dark">ยังไม่มีสื่อในหมวดหมู่นี้ค่ะ</p>
+                    </div>
+                `;
+                return;
+            }
+
+            list.innerHTML = files.map(f => {
+                const meta = FILE_TYPE_META[f.type] || FILE_TYPE_META.knowledge;
+                return `
+                    <div class="theme-card p-4 sm:p-5 flex flex-col justify-between gap-3.5 ${!f.isOpen ? 'opacity-60' : ''}">
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-12 h-12 rounded-2xl ${meta.color} flex items-center justify-center text-2xl shrink-0">
+                                ${meta.icon}
+                            </div>
+                            <div class="min-w-0 flex-1 space-y-1.5">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full ${meta.color}">${meta.label}</span>
+                                    ${f.fileName ? `<span class="text-[10px] font-semibold bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full truncate max-w-[160px]">📄 ${escapeHtml(f.fileName)}</span>` : ''}
+                                </div>
+                                <h4 class="font-bold text-theme-dark text-sm sm:text-base thai-safe">${escapeHtml(f.title)}</h4>
+                                ${f.note ? `<p class="text-xs text-gray-500 thai-clamp-2">${escapeHtml(f.note)}</p>` : ''}
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-gray-100">
+                            <button onclick="openProtectedViewer('${lv.id}', '${ch.id}', '${f.id}')" class="theme-btn bg-theme-gradient text-white px-4 py-2 text-xs sm:text-sm font-bold shadow-sm hover:opacity-95 flex items-center gap-1.5">
+                                ${f.type === 'game' ? '<i class="fa-solid fa-gamepad"></i> เปิดเล่นเกม' : '<i class="fa-solid fa-eye"></i> เปิดดูออนไลน์'}
+                            </button>
+                            ${isAdminMode() ? `
+                                <div class="flex items-center gap-2">
+                                    <span class="text-[11px] font-bold ${f.isOpen ? 'text-emerald-600' : 'text-gray-400'}">${f.isOpen ? 'เปิด' : 'ปิด'}</span>
+                                    <label class="toggle-switch" title="เปิด-ปิดสื่อนี้">
+                                        <input type="checkbox" ${f.isOpen ? 'checked' : ''} onchange="toggleFileOpen('${f.id}', this.checked)">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                    <button onclick="confirmDeleteFile('${f.id}')" class="w-8 h-8 rounded-full bg-rose-100 text-rose-600 hover:bg-rose-200 flex items-center justify-center text-xs" title="ลบสื่อนี้">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openAddFileModal(presetType = 'knowledge') {
+            document.getElementById('file-type-input').value = presetType;
+            document.getElementById('file-title-input').value = '';
+            document.getElementById('file-obj-input').value = '';
+            document.getElementById('file-link-input').value = '';
+            document.getElementById('file-note-input').value = '';
+            document.getElementById('file-open-input').checked = true;
+            toggleFileFormFields();
+            openModal('modal-add-file');
+        }
+
+        function toggleFileFormFields() {
+            const type = document.getElementById('file-type-input').value;
+            const meta = FILE_TYPE_META[type] || FILE_TYPE_META.knowledge;
+            const heading = document.getElementById('modal-add-file-heading');
+            if (heading) {
+                heading.textContent = type === 'game'
+                    ? '🎮 เพิ่มช่องเชื่อมลิงค์เกมคณิตศาสตร์'
+                    : `${meta.icon} เพิ่มไฟล์ PDF ${meta.label}`;
+            }
+            document.getElementById('file-upload-wrap').classList.toggle('hidden', type === 'game');
+            document.getElementById('file-link-wrap').classList.toggle('hidden', type !== 'game');
+            document.getElementById('file-link-input').required = (type === 'game');
+        }
+
+        async function handleAddFile(e) {
+            e.preventDefault();
+            const lv = appData.levels.find(l => l.id === currentLevelId);
+            const ch = lv?.chapters.find(c => c.id === currentChapterId);
+            if (!ch) return;
+
+            const type = document.getElementById('file-type-input').value;
+            const title = document.getElementById('file-title-input').value.trim();
+            const linkUrl = document.getElementById('file-link-input').value.trim();
+            const note = document.getElementById('file-note-input').value.trim();
+            const isOpen = document.getElementById('file-open-input').checked;
+            const fileObj = document.getElementById('file-obj-input').files[0];
+
+            let fileName = '', fileData = '', fileMime = '', isDriveFile = false;
+            if (fileObj && type !== 'game') {
+                try {
+                    const uploaded = await uploadMediaFile(fileObj, false);
+                    fileName = uploaded.fileName;
+                    fileMime = uploaded.fileMime;
+                    fileData = uploaded.fileData;
+                    isDriveFile = uploaded.isDriveFile;
+                } catch (err) {
+                    showToast(err.message || 'อัปโหลดไฟล์ไม่สำเร็จ', 'error');
+                    return;
+                }
+            }
+
+            ch.files.push({
+                id: 'f_' + Date.now(),
+                type, title, fileName, fileData, fileMime, isDriveFile, linkUrl, note, isOpen
+            });
+
+            saveAppData();
+            closeModal('modal-add-file');
+            renderChapterPage();
+            showToast('เพิ่มสื่อการสอนเรียบร้อยแล้วค่ะ 📎✨', 'success');
+        }
+
+        function toggleFileOpen(fileId, isOpen) {
+            const lv = appData.levels.find(l => l.id === currentLevelId);
+            const ch = lv?.chapters.find(c => c.id === currentChapterId);
+            const f = ch?.files.find(x => x.id === fileId);
+            if (!f) return;
+            f.isOpen = isOpen;
+            saveAppData();
+            renderChapterPage();
+            showToast(`${isOpen ? 'เปิดแสดง' : 'ปิดซ่อน'}สื่อ "${f.title}" แล้วค่ะ`, 'info');
+        }
+
+        function confirmDeleteFile(fileId) {
+            showConfirm('ลบสื่อการสอนนี้ใช่ไหมคะ?', 'เมื่อลบแล้วจะไม่สามารถกู้คืนได้ค่ะ', () => {
+                const lv = appData.levels.find(l => l.id === currentLevelId);
+                const ch = lv?.chapters.find(c => c.id === currentChapterId);
+                if (!ch) return;
+                ch.files = ch.files.filter(x => x.id !== fileId);
+                saveAppData();
+                renderChapterPage();
+                showToast('ลบสื่อการสอนเรียบร้อยแล้วค่ะ', 'info');
+            });
+        }
+
+        /* =========================================================
+           9. หน้าต่างเปิดดูสื่อแบบป้องกันการดาวน์โหลด (Protected Viewer)
+           ========================================================= */
+        function openProtectedViewer(levelId, chapterId, fileId) {
+            const lv = appData.levels.find(l => l.id === levelId);
+            const ch = lv?.chapters.find(c => c.id === chapterId);
+            const item = ch?.files.find(f => f.id === fileId);
+            if (!item) return;
+
+            const meta = FILE_TYPE_META[item.type] || FILE_TYPE_META.knowledge;
+            document.getElementById('viewer-badge').textContent = `${meta.icon} ${meta.label} • ${lv.name} (เทอม ${ch.term})`;
+            document.getElementById('viewer-title').textContent = item.title;
+
+            let html = '';
+            if (item.note) {
+                html += `
+                    <div class="bg-white rounded-2xl p-4 border-2 border-theme-soft text-sm text-gray-700">
+                        <strong class="text-theme-dark">💬 คำชี้แจงจากครูนุ่น:</strong> ${escapeHtml(item.note)}
+                    </div>
+                `;
+            }
+
+            if (item.type === 'game' && item.linkUrl) {
+                html += `
+                    <div class="bg-white rounded-2xl p-8 text-center border-2 border-theme-soft space-y-4">
+                        <div class="text-6xl">🎮</div>
+                        <h4 class="text-xl font-bold text-theme-dark">พร้อมเล่นเกมคณิตศาสตร์หรือยังคะ?</h4>
+                        <p class="text-xs text-gray-500">กดปุ่มด้านล่างเพื่อเปิดลิงค์เกมสนุกๆ จากครูนุ่นได้เลยค่ะ</p>
+                        <a href="${escapeHtml(item.linkUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 theme-btn bg-theme-gradient text-white font-bold px-7 py-3 shadow-lg hover:opacity-95">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> เปิดเข้าเล่นเกมเลย!
+                        </a>
+                    </div>
+                `;
+            } else if (item.fileData) {
+                if (item.fileMime && item.fileMime.startsWith('image/')) {
+                    html += `
+                        <div class="relative rounded-2xl overflow-hidden border-2 border-theme-soft bg-white shadow-sm">
+                            <img src="${item.fileData}" referrerpolicy="no-referrer" alt="${escapeHtml(item.title)}" class="w-full h-auto max-h-[65vh] object-contain mx-auto pointer-events-none select-none" draggable="false">
+                            <div class="absolute inset-0 pointer-events-none flex items-center justify-center opacity-20">
+                                <span class="text-2xl md:text-4xl font-bold text-theme-dark -rotate-12">${escapeHtml(appData.settings.siteName)} • ห้ามดาวน์โหลด</span>
+                            </div>
+                        </div>
+                    `;
+                } else if (item.isDriveFile || item.fileMime === 'application/pdf') {
+                    const iframeSrc = item.isDriveFile ? item.fileData : `${item.fileData}#toolbar=0&navpanes=0&scrollbar=1`;
+                    html += `
+                        <div class="rounded-2xl overflow-hidden border-2 border-theme-soft bg-gray-100 h-[62vh] relative">
+                            <iframe src="${iframeSrc}" class="w-full h-full border-0" allow="autoplay"></iframe>
+                            ${item.isDriveFile ? '<div class="absolute top-0 right-0 w-16 h-16 z-20 bg-transparent" title="ปิดการดาวน์โหลดและเปิดหน้าต่างใหม่"></div>' : ''}
+                        </div>
+                    `;
+                } else {
+                    html += `
+                        <div class="bg-white rounded-2xl p-8 text-center border-2 border-theme-soft">
+                            <div class="text-5xl mb-2">📄</div>
+                            <p class="font-bold text-theme-dark">${escapeHtml(item.fileName || item.title)}</p>
+                            <p class="text-xs text-gray-500 mt-1">เอกสารนี้อยู่ในระบบป้องกันการดาวน์โหลด</p>
+                        </div>
+                    `;
+                }
+            } else {
+                html += `
+                    <div class="bg-white rounded-2xl p-8 text-center border-2 border-theme-soft text-gray-500 text-sm">
+                        📘 รายการนี้ยังไม่ได้แนบไฟล์เอกสาร (แสดงเฉพาะคำชี้แจงด้านบนค่ะ)
+                    </div>
+                `;
+            }
+
+            document.getElementById('viewer-content').innerHTML = html;
+            openModal('modal-viewer');
+        }
+
+        /* =========================================================
+           11. ฟังก์ชันช่วยเหลือ (Modals, Loader, Toast, Escape HTML)
+           ========================================================= */
+        function openModal(id) {
+            document.getElementById(id).classList.remove('hidden');
+        }
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        function showConfirm(title, msg, onOk) {
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-msg').textContent = msg;
+            const okBtn = document.getElementById('confirm-ok-btn');
+            okBtn.onclick = () => {
+                closeModal('modal-confirm');
+                onOk();
+            };
+            openModal('modal-confirm');
+        }
+
+        function showLoader(title = 'กำลังโหลด...', sub = 'รอสักครู่นะคะ 💖') {
+            document.getElementById('loader-title').textContent = title;
+            document.getElementById('loader-sub').textContent = sub;
+            document.getElementById('global-loader').classList.remove('hidden');
+        }
+        function hideLoader() {
+            document.getElementById('global-loader').classList.add('hidden');
+        }
+
+        function showToast(message, type = 'info') {
+            const box = document.getElementById('toast-box');
+            const colors = {
+                success: 'bg-emerald-600 text-white',
+                error: 'bg-rose-600 text-white',
+                info: 'bg-gray-900 text-white'
+            };
+            const el = document.createElement('div');
+            el.className = `${colors[type] || colors.info} px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-semibold max-w-xs pointer-events-auto animate-bounce`;
+            el.style.animationIterationCount = '1';
+            el.textContent = message;
+            box.appendChild(el);
+            setTimeout(() => el.remove(), 3500);
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        /* =========================================================
+           เริ่มต้นการทำงานของแอปพลิเคชัน
+           ========================================================= */
+        applySiteSettings();
+        updateAdminUI();
+        initAppFromCloud(false);
+    </script>
+</body>
+</html>
